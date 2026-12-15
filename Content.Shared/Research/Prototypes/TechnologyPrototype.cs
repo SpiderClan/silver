@@ -21,6 +21,13 @@ public sealed partial class TechnologyPrototype : IPrototype
     public LocId Name = string.Empty;
 
     /// <summary>
+    /// A player facing description of the technology.
+    /// Supports locale strings.
+    /// </summary>
+    [DataField]
+    public LocId? Description;
+
+    /// <summary>
     /// An icon used to visually represent the technology in UI.
     /// </summary>
     [DataField(required: true)]
@@ -36,8 +43,11 @@ public sealed partial class TechnologyPrototype : IPrototype
     /// What tier research is this?
     /// The tier governs how much lower-tier technology
     /// needs to be unlocked before this one.
+    /// 0 (the default) means no tier: there is no tier requirement, the technology
+    /// does not count towards tier progress, ignores the discipline lockout
+    /// and is never put on technology disks.
     /// </summary>
-    [DataField(required: true)]
+    [DataField]
     public int Tier;
 
     /// <summary>
@@ -57,6 +67,14 @@ public sealed partial class TechnologyPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<ProtoId<TechnologyPrototype>> TechnologyPrerequisites = new();
+
+    /// <summary>
+    /// Cell of this technology on the research tree grid.
+    /// (0, 0) is the top left corner, Y grows downwards.
+    /// Technologies without a position are not shown in the tree.
+    /// </summary>
+    [DataField]
+    public Vector2i? Position;
 
     /// <summary>
     /// A list of <see cref="LatheRecipePrototype"/>s that are unlocked by this technology

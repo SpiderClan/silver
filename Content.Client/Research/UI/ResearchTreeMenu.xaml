@@ -1,0 +1,49 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'research-console-menu-title'}"
+                      MinSize="640 420"
+                      SetSize="900 600">
+    <!-- ASSUMPTION: the standard window frame and button are fine under "no new textures". -->
+    <BoxContainer Orientation="Vertical"
+                  HorizontalExpand="True"
+                  VerticalExpand="True">
+        <!-- Top panel: counters on the left, server selection on the right. -->
+        <PanelContainer StyleClasses="PanelDeep"
+                        Margin="10 10 10 0"
+                        HorizontalExpand="True">
+            <BoxContainer Orientation="Horizontal"
+                          Margin="10 6"
+                          HorizontalExpand="True">
+                <BoxContainer Name="CountersContainer"
+                              Orientation="Horizontal"
+                              SeparationOverride="16"
+                              HorizontalExpand="True"
+                              VerticalAlignment="Center"/>
+                <Button Name="ServerButton"
+                        Text="{Loc 'research-console-menu-server-selection-button'}"/>
+            </BoxContainer>
+        </PanelContainer>
+        <BoxContainer Orientation="Horizontal"
+                      Margin="10"
+                      HorizontalExpand="True"
+                      VerticalExpand="True">
+            <!-- Tree: a page per discipline is added to the tabs from code. -->
+            <Control HorizontalExpand="True"
+                     VerticalExpand="True">
+                <TabContainer Name="DisciplineTabs"
+                              HorizontalExpand="True"
+                              VerticalExpand="True"/>
+                <Label Name="NoDisciplinesLabel"
+                       Text="{Loc 'research-tree-menu-no-disciplines'}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+            </Control>
+            <!-- Info panel: empty for now. -->
+            <PanelContainer Name="InfoPanel"
+                            StyleClasses="PanelDeep"
+                            Margin="10 0 0 0"
+                            MinWidth="250"
+                            VerticalExpand="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

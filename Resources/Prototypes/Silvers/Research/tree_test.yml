@@ -1,0 +1,89 @@
+# Temporary technologies for developing the research tree window.
+# To remove them, delete this file and Resources/Locale/*/research/tree-test.ftl.
+# No tier here: they are gated only by technologyPrerequisites.
+# They only repeat recipes of existing CivilianServices technologies.
+#
+# ASSUMPTION: the tree grows left to right (X is depth, Y separates branches).
+# Links (prerequisite -> technology):
+#   Root -> Cleaning -> Spray      chain
+#   Root -> Botany                 fork at Root
+#   Cleaning + Botany -> Leisure   two prerequisites
+
+- type: technology
+  id: TreeTestRoot
+  name: research-technology-tree-test-root
+  description: research-technology-tree-test-root-desc
+  icon:
+    sprite: Objects/Storage/EntityProvider/packaged_lights.rsi
+    state: base
+  discipline: CivilianServices
+  cost: 5000
+  position: 0,0
+  recipeUnlocks:
+  - BoxLighttube
+  - BoxLightbulb
+
+- type: technology
+  id: TreeTestCleaning
+  name: research-technology-tree-test-cleaning
+  description: research-technology-tree-test-cleaning-desc
+  icon:
+    sprite: Objects/Specific/Janitorial/advmop.rsi
+    state: advmop
+  discipline: CivilianServices
+  cost: 7500
+  position: 1,0
+  technologyPrerequisites:
+  - TreeTestRoot
+  recipeUnlocks:
+  - AdvMopItem
+  - MegaSprayBottle
+
+- type: technology
+  id: TreeTestBotany
+  name: research-technology-tree-test-botany
+  description: research-technology-tree-test-botany-desc
+  icon:
+    sprite: Structures/Machines/seed_extractor.rsi
+    state: seedextractor
+  discipline: CivilianServices
+  cost: 7500
+  position: 1,1
+  technologyPrerequisites:
+  - TreeTestRoot
+  recipeUnlocks:
+  - SeedExtractorMachineCircuitboard
+  - HydroponicsTrayMachineCircuitboard
+
+- type: technology
+  id: TreeTestSpray
+  name: research-technology-tree-test-spray
+  description: research-technology-tree-test-spray-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Basic/spraynozzle.rsi
+    state: icon
+  discipline: CivilianServices
+  cost: 10000
+  position: 2,0
+  technologyPrerequisites:
+  - TreeTestCleaning
+  recipeUnlocks:
+  - WeaponSprayNozzle
+  - ClothingBackpackWaterTank
+
+- type: technology
+  id: TreeTestLeisure
+  name: research-technology-tree-test-leisure
+  description: research-technology-tree-test-leisure-desc
+  icon:
+    sprite: Structures/Machines/computers.rsi
+    state: television
+  discipline: CivilianServices
+  cost: 10000
+  position: 2,1
+  technologyPrerequisites:
+  - TreeTestCleaning
+  - TreeTestBotany
+  recipeUnlocks:
+  - SynthesizerInstrument
+  - JukeboxCircuitBoard

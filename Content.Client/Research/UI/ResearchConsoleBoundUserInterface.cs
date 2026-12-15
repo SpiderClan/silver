@@ -9,8 +9,17 @@ namespace Content.Client.Research.UI;
 [UsedImplicitly]
 public sealed class ResearchConsoleBoundUserInterface : BoundUserInterface
 {
+    /// <summary>
+    /// Which window the console opens: the technology tree, or the old window with cards.
+    /// To go back to the old window, set this to false.
+    /// </summary>
+    private static readonly bool UseTreeWindow = true;
+
     [ViewVariables]
     private ResearchConsoleMenu? _consoleMenu;
+
+    [ViewVariables]
+    private ResearchTreeMenu? _treeMenu;
 
     public ResearchConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -21,6 +30,19 @@ public sealed class ResearchConsoleBoundUserInterface : BoundUserInterface
         base.Open();
 
         var owner = Owner;
+
+        if (UseTreeWindow)
+        {
+            _treeMenu = this.CreateWindow<ResearchTreeMenu>();
+            _treeMenu.SetEntity(owner);
+
+            _treeMenu.OnServerButtonPressed += () =>
+            {
+                SendMessage(new ConsoleServerSelectionMessage());
+            };
+
+            return;
+        }
 
         _consoleMenu = this.CreateWindow<ResearchConsoleMenu>();
         _consoleMenu.SetEntity(owner);
@@ -48,6 +70,7 @@ public sealed class ResearchConsoleBoundUserInterface : BoundUserInterface
 
         _consoleMenu?.UpdatePanels(rState);
         _consoleMenu?.UpdateInformationPanel(rState);
+        _treeMenu?.UpdatePanels(rState);
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -58,5 +81,6 @@ public sealed class ResearchConsoleBoundUserInterface : BoundUserInterface
             return;
         _consoleMenu?.UpdatePanels(castState);
         _consoleMenu?.UpdateInformationPanel(castState);
+        _treeMenu?.UpdatePanels(castState);
     }
 }

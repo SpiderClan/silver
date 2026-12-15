@@ -70,19 +70,18 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref component, ref clientComponent, false))
             return;
 
-        ResearchConsoleBoundInterfaceState state;
+        var points = 0;
+        if (TryGetClientServer(uid, out _, out var serverComponent, clientComponent) && clientComponent.ConnectedToServer)
+            points = serverComponent.Points;
 
-        if (TryGetClientServer(uid, out _, out var serverComponent, clientComponent))
+        // Counters in the top bar of the research tree window.
+        // To show another one, add an entry here and a line with its name to research-tree.ftl.
+        var counters = new List<ResearchConsoleCounter>
         {
-            var points = clientComponent.ConnectedToServer ? serverComponent.Points : 0;
-            state = new ResearchConsoleBoundInterfaceState(points);
-        }
-        else
-        {
-            state = new ResearchConsoleBoundInterfaceState(default);
-        }
+            new("points", "research-console-counter-points", points, Color.Orchid),
+        };
 
-        _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, state);
+        _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, new ResearchConsoleBoundInterfaceState(points, counters));
     }
 
     private void OnPointsChanged(EntityUid uid, ResearchConsoleComponent component, ref ResearchServerPointsChangedEvent args)
