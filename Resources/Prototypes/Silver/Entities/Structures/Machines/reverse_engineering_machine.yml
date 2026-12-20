@@ -6,7 +6,7 @@
   components:
   - type: Sprite
     noRot: true
-    sprite: Structures/Machines/reverse_engineering_machine.rsi
+    sprite: Silver/Structures/Machines/reverse_engineering_machine.rsi
     drawdepth: HighFloorObjects
     layers:
     - state: icon
@@ -66,7 +66,7 @@
   # Balance settings. Everything below can be changed without touching the code.
   - type: ReverseEngineeringMachine
     slotId: reverseEngineeringSlot
-    cycleInterval: 5 # seconds, 5 seconds per cycle
+    cycleInterval: 3 # seconds, 5 minutes per cycle
     maxPoints: 100
     resultPoints:
       Micro: 0.2
@@ -81,7 +81,7 @@
     - { difficulty: 3, micro: 15, minor: 22, regular: 26, major: 22, macro: 15 }
     - { difficulty: 4, micro: 27, minor: 29, regular: 22, major: 14, macro: 8 }
     - { difficulty: 5, micro: 36, minor: 34, regular: 18, major: 8, macro: 4 }
-    safeDestroyChance: 0.6 # chance to destroy the item at 100 points with safety mode on
+    safeDestroyChance: 0.5 # chance to destroy the item at 100 points with safety mode on
     unsafePointsMultiplier: 3
     unsafeRiskIncrease: 0.002 # destruction risk grows by 0.2% every cycle with safety mode off (cumulative)
     unsafeFinalDestroyChance: 1.0 # chance to destroy the item at 100 points with safety mode off
@@ -134,11 +134,10 @@
     sprite: Objects/Specific/Research/researchdisk.rsi
     state: icon
   - type: ReverseEngenereable
-    difficulty: 3
+    difficulty: 1
     recipes:
     - recipe: HandHeldMassScanner
-      chance: 0.5
-    - recipe: MiningDrill
-      chance: 0.3
-    - recipe: WeaponDisabler
-      chance: 0.2
+      chance: 0.011
+    - chance: 99
+
+

@@ -76,7 +76,8 @@ public sealed partial class ReverseEngineeringMachineComponent : Component
     public float UnsafeRiskIncrease = 0.002f;
 
     /// <summary>
-    /// Chance (0-1) that the item is destroyed after reaching max points while safety mode is off.
+    /// Chance (0-1) that the item is destroyed after reaching max points when safety mode is off
+    /// or was off during at least one cycle of the current run.
     /// </summary>
     [DataField]
     public float UnsafeFinalDestroyChance = 1f;

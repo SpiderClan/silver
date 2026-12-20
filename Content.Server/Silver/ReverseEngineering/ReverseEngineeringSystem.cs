@@ -177,7 +177,11 @@ public sealed class ReverseEngineeringSystem : EntitySystem
 
         // A finished (or fresh) run starts from zero, a stopped one continues.
         if (comp.State != ReverseEngineeringState.Stopped)
+        {
             ResetProgress(comp);
+            comp.LastResult = null;
+            comp.LastPoints = 0f;
+        }
 
         comp.NextCycle = _timing.CurTime + comp.CycleInterval;
         SetState(ent, ReverseEngineeringState.Running);
@@ -260,7 +264,10 @@ public sealed class ReverseEngineeringSystem : EntitySystem
 
         PrintDisk(ent, reverse);
 
-        var destroyChance = comp.SafetyMode ? comp.SafeDestroyChance : comp.UnsafeFinalDestroyChance;
+        // Any unsafe cycle makes the whole run unsafe, so turning safety back on right before the
+        // last cycle can't be used to dodge the unsafe destruction chance.
+        var unsafeRun = !comp.SafetyMode || comp.UnsafeCycles > 0;
+        var destroyChance = unsafeRun ? comp.UnsafeFinalDestroyChance : comp.SafeDestroyChance;
         if (_random.Prob(Math.Clamp(destroyChance, 0f, 1f)))
         {
             DestroyItem(ent, item);
@@ -272,10 +279,17 @@ public sealed class ReverseEngineeringSystem : EntitySystem
 
     private void PrintDisk(Entity<ReverseEngineeringMachineComponent> ent, ReverseEngenereableComponent reverse)
     {
-        var recipe = PickRecipe(reverse);
-        if (recipe == null)
+
+        if (reverse.Recipes.Count == 0)
         {
             Log.Warning($"{ToPrettyString(ent.Owner)} finished processing an item without any recipe to print.");
+            return;
+        }
+
+        var recipe = PickRecipe(reverse);
+        if (recipe == null) // выпала запись без рецепта
+        {
+            _popup.PopupEntity(Loc.GetString("reverse-engineering-unluck"), ent.Owner, PopupType.Medium);
             return;
         }
 

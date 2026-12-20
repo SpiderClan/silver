@@ -4,6 +4,7 @@ reverse-engineering-machine-occupied = Машина уже занята.
 reverse-engineering-no-power = У машины нет питания.
 reverse-engineering-empty = Нечего обрабатывать.
 reverse-engineering-nothing-to-learn = Из этого объекта нельзя ничего узнать.
+reverse-engineering-unluck = Из этого объекта не получилось ничего узнать.
 reverse-engineering-disk-printed = Машина печатает технологический диск.
 reverse-engineering-item-destroyed = Объект трещит и разваливается!
 

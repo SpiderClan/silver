@@ -95,7 +95,7 @@ public sealed partial class TechnologyDiskSystem : EntitySystem
     /// <summary>
     /// Forces the disk to contain exactly the given recipe, replacing any randomly picked one.
     /// Tier and discipline are taken from the first technology that unlocks the recipe (lowest tier first),
-    /// if there is none the previous values are left untouched.
+    /// if there is none they are cleared, so the disk doesn't show a random tier that has nothing to do with the recipe.
     /// </summary>
     public void SetRecipe(Entity<TechnologyDiskComponent> ent, ProtoId<LatheRecipePrototype> recipe)
     {
@@ -116,6 +116,11 @@ public sealed partial class TechnologyDiskSystem : EntitySystem
         {
             ent.Comp.Tier = best.Tier;
             ent.Comp.Discipline = best.Discipline;
+        }
+        else
+        {
+            ent.Comp.Tier = null;
+            ent.Comp.Discipline = null;
         }
 
         Dirty(ent);

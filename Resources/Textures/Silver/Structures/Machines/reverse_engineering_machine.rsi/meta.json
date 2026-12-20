@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Base 'icon' taken from artifact_analyzer.rsi (created by EmoGarbage404); screen_* states are recolored/modified derivatives of its 'unshaded' state, generated for the reverse engineering machine.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "screen_idle"
+    },
+    {
+      "name": "screen_loaded"
+    },
+    {
+      "name": "screen_stopped"
+    },
+    {
+      "name": "screen_working",
+      "delays": [
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      ]
+    },
+    {
+      "name": "screen_done"
+    },
+    {
+      "name": "screen_destroyed",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

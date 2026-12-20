@@ -44,8 +44,8 @@ public sealed partial class ReverseEngineeringRecipeEntry
     /// <summary>
     /// The lathe recipe that is written to the technology disk.
     /// </summary>
-    [DataField(required: true)]
-    public ProtoId<LatheRecipePrototype> Recipe;
+[DataField]
+public ProtoId<LatheRecipePrototype>? Recipe;
 
     /// <summary>
     /// Drop chance of this recipe. Treated as a relative weight between all recipes of the item:
