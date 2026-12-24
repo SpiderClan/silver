@@ -41,11 +41,12 @@
                             VerticalAlignment="Center"
                             Visible="False" />
             </PanelContainer>
+            <RichTextLabel Name="DifficultyLabel" HorizontalAlignment="Center" Margin="0 6 0 0" />
             <ProgressBar Name="ProgressBar"
                          MinValue="0"
                          MaxValue="100"
                          SetHeight="26"
-                         Margin="0 8 0 0">
+                         Margin="0 6 0 0">
                 <Label Name="ProgressLabel" HorizontalAlignment="Center" />
             </ProgressBar>
             <Label Name="StateLabel" HorizontalAlignment="Center" Margin="0 4 0 0" />

@@ -279,17 +279,18 @@ public sealed class ReverseEngineeringSystem : EntitySystem
 
     private void PrintDisk(Entity<ReverseEngineeringMachineComponent> ent, ReverseEngenereableComponent reverse)
     {
-
-        if (reverse.Recipes.Count == 0)
+        var entry = PickRecipeEntry(reverse);
+        if (entry == null)
         {
             Log.Warning($"{ToPrettyString(ent.Owner)} finished processing an item without any recipe to print.");
             return;
         }
 
-        var recipe = PickRecipe(reverse);
-        if (recipe == null) // выпала запись без рецепта
+        var recipes = entry.GetRecipes();
+        if (recipes.Count == 0)
         {
-            _popup.PopupEntity(Loc.GetString("reverse-engineering-unluck"), ent.Owner, PopupType.Medium);
+            // The "nothing drops" outcome: an entry without any recipe.
+            _popup.PopupEntity(Loc.GetString("reverse-engineering-nothing-learned"), ent.Owner, PopupType.Medium);
             return;
         }
 
@@ -300,7 +301,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
             return;
         }
 
-        _techDisk.SetRecipe((disk, diskComp), recipe.Value);
+        _techDisk.SetRecipes((disk, diskComp), recipes);
         _audio.PlayPvs(ent.Comp.PrintSound, ent.Owner);
         _popup.PopupEntity(Loc.GetString("reverse-engineering-disk-printed"), ent.Owner, PopupType.Medium);
     }
@@ -388,7 +389,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
         return ReverseEngineeringResult.Macro;
     }
 
-    private ProtoId<LatheRecipePrototype>? PickRecipe(ReverseEngenereableComponent reverse)
+    private ReverseEngineeringRecipeEntry? PickRecipeEntry(ReverseEngenereableComponent reverse)
     {
         var total = 0f;
         foreach (var entry in reverse.Recipes)
@@ -401,7 +402,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
             if (reverse.Recipes.Count == 0)
                 return null;
 
-            return _random.Pick(reverse.Recipes).Recipe;
+            return _random.Pick(reverse.Recipes);
         }
 
         var roll = _random.NextFloat() * total;
@@ -409,10 +410,10 @@ public sealed class ReverseEngineeringSystem : EntitySystem
         {
             roll -= Math.Max(0f, entry.Chance);
             if (roll < 0f)
-                return entry.Recipe;
+                return entry;
         }
 
-        return reverse.Recipes[^1].Recipe;
+        return reverse.Recipes[^1];
     }
 
     #endregion
@@ -442,6 +443,10 @@ public sealed class ReverseEngineeringSystem : EntitySystem
         var comp = ent.Comp;
         var item = GetItem(ent);
 
+        float? difficulty = null;
+        if (item != null && TryComp<ReverseEngenereableComponent>(item.Value, out var reverse))
+            difficulty = reverse.Difficulty;
+
         TimeSpan? nextCycle = comp.State == ReverseEngineeringState.Running ? comp.NextCycle : null;
 
         var state = new ReverseEngineeringBoundUserInterfaceState(
@@ -453,7 +458,8 @@ public sealed class ReverseEngineeringSystem : EntitySystem
             _power.IsPowered(ent.Owner),
             nextCycle,
             comp.LastResult,
-            comp.LastPoints);
+            comp.LastPoints,
+            difficulty);
 
         _ui.SetUiState(ent.Owner, ReverseEngineeringUiKey.Key, state);
     }

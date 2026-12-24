@@ -93,29 +93,52 @@ public sealed partial class TechnologyDiskSystem : EntitySystem
     }
 
     /// <summary>
-    /// Forces the disk to contain exactly the given recipe, replacing any randomly picked one.
-    /// Tier and discipline are taken from the first technology that unlocks the recipe (lowest tier first),
-    /// if there is none they are cleared, so the disk doesn't show a random tier that has nothing to do with the recipe.
+    /// Forces the disk to contain exactly the given recipe, see <see cref="SetRecipes"/>.
     /// </summary>
     public void SetRecipe(Entity<TechnologyDiskComponent> ent, ProtoId<LatheRecipePrototype> recipe)
     {
-        TechnologyPrototype? best = null;
-        foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
-        {
-            if (!tech.RecipeUnlocks.Contains(recipe))
-                continue;
+        var recipes = new List<ProtoId<LatheRecipePrototype>>();
+        recipes.Add(recipe);
+        SetRecipes(ent, recipes);
+    }
 
-            if (best == null || tech.Tier < best.Tier)
-                best = tech;
+    /// <summary>
+    /// Forces the disk to contain exactly the given recipes, replacing any randomly picked one.
+    /// For every recipe the lowest tier technology that unlocks it is found, and the disk takes the tier and discipline
+    /// of the most advanced of those, so a disk is as advanced (and as expensive) as its best recipe.
+    /// If no technology unlocks any of the recipes, tier and discipline are cleared, so the disk doesn't show
+    /// a random tier that has nothing to do with its recipes.
+    /// </summary>
+    public void SetRecipes(Entity<TechnologyDiskComponent> ent, IReadOnlyList<ProtoId<LatheRecipePrototype>> recipes)
+    {
+        TechnologyPrototype? chosen = null;
+        foreach (var recipe in recipes)
+        {
+            TechnologyPrototype? best = null;
+            foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
+            {
+                if (!tech.RecipeUnlocks.Contains(recipe))
+                    continue;
+
+                if (best == null || tech.Tier < best.Tier)
+                    best = tech;
+            }
+
+            if (best != null && (chosen == null || best.Tier > chosen.Tier))
+                chosen = best;
         }
 
         // Not a collection expression: for List<T> the compiler emits CollectionsMarshal.SetCount, which the client sandbox forbids.
         ent.Comp.Recipes = new List<ProtoId<LatheRecipePrototype>>();
-        ent.Comp.Recipes.Add(recipe);
-        if (best != null)
+        foreach (var recipe in recipes)
         {
-            ent.Comp.Tier = best.Tier;
-            ent.Comp.Discipline = best.Discipline;
+            ent.Comp.Recipes.Add(recipe);
+        }
+
+        if (chosen != null)
+        {
+            ent.Comp.Tier = chosen.Tier;
+            ent.Comp.Discipline = chosen.Discipline;
         }
         else
         {

@@ -12,10 +12,13 @@ namespace Content.Shared.Silver.ReverseEngineering;
 /// - type: ReverseEngenereable
 ///   difficulty: 2
 ///   recipes:
-///   - recipe: SomeLatheRecipe
-///     chance: 0.7
-///   - recipe: AnotherLatheRecipe
+///   - recipe: SomeLatheRecipe          # a disk with one recipe, 50%
+///     chance: 0.5
+///   - recipes:                         # a disk with several recipes, 30%
+///     - FirstLatheRecipe
+///     - SecondLatheRecipe
 ///     chance: 0.3
+///   - chance: 0.2                      # no recipe at all: with this weight nothing drops
 /// </code>
 /// </example>
 [RegisterComponent]
@@ -36,16 +39,25 @@ public sealed partial class ReverseEngenereableComponent : Component
 }
 
 /// <summary>
-/// A single recipe that can drop from a <see cref="ReverseEngenereableComponent"/>.
+/// A single outcome that can drop from a <see cref="ReverseEngenereableComponent"/>:
+/// a technology disk with one recipe, with several recipes, or (when no recipe is set) with nothing.
 /// </summary>
 [DataDefinition]
 public sealed partial class ReverseEngineeringRecipeEntry
 {
     /// <summary>
-    /// The lathe recipe that is written to the technology disk.
+    /// A lathe recipe that is written to the technology disk.
+    /// Can be combined with <see cref="Recipes"/>. Leave both empty to make an outcome where nothing drops.
     /// </summary>
-[DataField]
-public ProtoId<LatheRecipePrototype>? Recipe;
+    [DataField]
+    public ProtoId<LatheRecipePrototype>? Recipe;
+
+    /// <summary>
+    /// Several lathe recipes that are all written to the same technology disk.
+    /// Can be combined with <see cref="Recipe"/>, duplicates are ignored.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<LatheRecipePrototype>> Recipes = new();
 
     /// <summary>
     /// Drop chance of this recipe. Treated as a relative weight between all recipes of the item:
@@ -53,4 +65,23 @@ public ProtoId<LatheRecipePrototype>? Recipe;
     /// </summary>
     [DataField]
     public float Chance = 1f;
+
+    /// <summary>
+    /// Every distinct recipe that this outcome writes to the disk, <see cref="Recipe"/> first.
+    /// Empty if nothing drops.
+    /// </summary>
+    public List<ProtoId<LatheRecipePrototype>> GetRecipes()
+    {
+        var result = new List<ProtoId<LatheRecipePrototype>>();
+        if (Recipe is { } single)
+            result.Add(single);
+
+        foreach (var recipe in Recipes)
+        {
+            if (!result.Contains(recipe))
+                result.Add(recipe);
+        }
+
+        return result;
+    }
 }

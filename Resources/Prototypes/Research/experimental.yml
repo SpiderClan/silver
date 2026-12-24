@@ -42,7 +42,9 @@
   - AnalysisComputerCircuitboard
   - ArtifactAnalyzerMachineCircuitboard
 
-# SILVER TWEAK START
+
+# SILVER CHANGE START
+
 
 #- type: technology
 #  id: AlternativeResearch
@@ -56,7 +58,7 @@
 #  recipeUnlocks:
 #  - TechDiskComputerCircuitboard
 
-# SILVER TWEAK STOP
+# SILVER CHANGE END
 
 - type: technology
   id: MagnetsTech

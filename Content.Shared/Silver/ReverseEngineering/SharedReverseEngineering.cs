@@ -60,7 +60,8 @@ public sealed class ReverseEngineeringBoundUserInterfaceState(
     bool powered,
     TimeSpan? nextCycle,
     ReverseEngineeringResult? lastResult,
-    float lastPoints) : BoundUserInterfaceState
+    float lastPoints,
+    float? difficulty) : BoundUserInterfaceState
 {
     public readonly NetEntity? Item = item;
     public readonly ReverseEngineeringState State = state;
@@ -76,6 +77,11 @@ public sealed class ReverseEngineeringBoundUserInterfaceState(
 
     public readonly ReverseEngineeringResult? LastResult = lastResult;
     public readonly float LastPoints = lastPoints;
+
+    /// <summary>
+    /// Difficulty of the item inside the machine, null if there is no item.
+    /// </summary>
+    public readonly float? Difficulty = difficulty;
 }
 
 [Serializable, NetSerializable]

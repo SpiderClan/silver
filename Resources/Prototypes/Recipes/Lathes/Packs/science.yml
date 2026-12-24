@@ -66,10 +66,11 @@
   - SignalTrigger
   - VoiceTrigger
 
+
 ### SILVER TWEAK START
 
-#- type: latheRecipePack 
-#  id: ScienceBoards 
+#- type: latheRecipePack
+#  id: ScienceBoards
 #  recipes:
 #  - TurboItemRechargerCircuitboard
 #  - AutolatheHyperConvectionMachineCircuitboard
@@ -89,7 +90,7 @@
 #  - StationTeleportersControlCircuitboard
 #  - StationTeleporterMachineCircuitboard
 
-### SILVER TWEAK STOP
+### SILVER TWEAK END
 
 - type: latheRecipePack
   id: CameraBoards

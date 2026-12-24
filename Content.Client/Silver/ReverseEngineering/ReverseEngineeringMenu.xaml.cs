@@ -50,6 +50,7 @@ public sealed partial class ReverseEngineeringMenu : FancyWindow
         _updating = true;
 
         UpdateItem(state.Item);
+        UpdateDifficulty(state.Difficulty);
 
         ProgressBar.MaxValue = state.MaxPoints;
         ProgressBar.Value = Math.Clamp(state.Points, 0f, state.MaxPoints);
@@ -103,6 +104,15 @@ public sealed partial class ReverseEngineeringMenu : FancyWindow
         ItemView.Visible = false;
     }
 
+    private void UpdateDifficulty(float? difficulty)
+    {
+        DifficultyLabel.SetMarkup(difficulty is { } value
+            ? Loc.GetString("reverse-engineering-ui-difficulty",
+                ("color", DifficultyColor(value)),
+                ("value", value.ToString("0.#")))
+            : Dim(Loc.GetString("reverse-engineering-ui-difficulty-none")));
+    }
+
     private void UpdateTimer()
     {
         var seconds = TimerHidden;
@@ -126,6 +136,16 @@ public sealed partial class ReverseEngineeringMenu : FancyWindow
         if (_nextCycle != null)
             UpdateTimer();
     }
+
+    // Easy -> hard: green, lime, yellow, orange, red.
+    private static string DifficultyColor(float difficulty) => difficulty switch
+    {
+        <= 1.5f => "#5ad66f",
+        <= 2.5f => "#a6d65a",
+        <= 3.5f => "#e8c547",
+        <= 4.5f => "#f08a3c",
+        _ => "#e5534b",
+    };
 
     private static string Dim(string text) => $"[color=#a5a5a5]{FormattedMessage.EscapeText(text)}[/color]";
 
