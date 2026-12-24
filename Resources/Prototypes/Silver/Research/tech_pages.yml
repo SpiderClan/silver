@@ -1,0 +1,9 @@
+# The page of the research tree. Every technology is on it: a technology chooses its page with "page" and its
+# cell on the grid of that page with "position" (x,y; 0,0 is the top left corner, y grows downwards).
+# The disciplines lie side by side, in the order of disciplines.yml, and in each one the columns are the tiers.
+# More pages can be added the same way: the buttons at the top of the console follow "order".
+
+- type: techPage
+  id: Technologies
+  name: research-page-technologies
+  order: 0

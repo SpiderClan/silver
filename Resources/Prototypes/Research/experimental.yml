@@ -9,6 +9,8 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 8,3
   recipeUnlocks:
   - ProximitySensor
 
@@ -21,6 +23,8 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 8,2
   recipeUnlocks:
   - AnomalyScanner
   - AnomalyLocator
@@ -37,6 +41,8 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 8,4
   recipeUnlocks:
   - NodeScanner
   - AnalysisComputerCircuitboard
@@ -51,6 +57,8 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 8,0
   recipeUnlocks:
   - TechDiskComputerCircuitboard
 
@@ -63,6 +71,8 @@
   discipline: Experimental
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 8,5
   recipeUnlocks:
   - ClothingShoesBootsMagSci
   - ClothingShoesBootsMoon
@@ -76,6 +86,8 @@
   discipline: Experimental
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 8,1
   recipeUnlocks:
   - WeaponGauntletGorilla
 
@@ -90,6 +102,10 @@
   discipline: Experimental
   tier: 2
   cost: 5000
+  page: Technologies
+  position: 9,4
+  technologyPrerequisites:
+  - BasicXenoArcheology
   recipeUnlocks:
   - ArtifactCrusherMachineCircuitboard
 
@@ -102,6 +118,8 @@
   discipline: Experimental
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 9,2
   recipeUnlocks:
   - WeaponPistolCHIMP
   - AnomalySynchronizerCircuitboard
@@ -118,6 +136,8 @@
   discipline: Experimental
   tier: 2
   cost: 7500
+  page: Technologies
+  position: 9,0
   recipeUnlocks:
   - WeaponParticleDecelerator
   - HoloprojectorField
@@ -131,6 +151,10 @@
   discipline: Experimental
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 9,5
+  technologyPrerequisites:
+  - MagnetsTech
   recipeUnlocks:
     - WeaponForceGun
     - WeaponTetherGun
@@ -146,6 +170,10 @@
   discipline: Experimental
   tier: 3
   cost: 10000
+  page: Technologies
+  position: 10,4
+  technologyPrerequisites:
+  - AbnormalArtifactManipulation
   recipeUnlocks:
   - DeviceQuantumSpinInverter
 
@@ -158,6 +186,10 @@
   discipline: Experimental
   tier: 3
   cost: 10000
+  page: Technologies
+  position: 10,2
+  technologyPrerequisites:
+  - AdvancedAnomalyResearch
   recipeUnlocks:
   - DeviceDesynchronizer
 
@@ -170,6 +202,10 @@
   discipline: Experimental
   tier: 3
   cost: 10000
+  page: Technologies
+  position: 10,1
+  technologyPrerequisites:
+  - AdvancedAnomalyResearch
   recipeUnlocks:
   - StationTeleportersControlCircuitboard
   - StationTeleporterMachineCircuitboard

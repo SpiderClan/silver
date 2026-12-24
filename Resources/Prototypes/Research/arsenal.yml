@@ -9,6 +9,8 @@
   discipline: Arsenal
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 4,3
   recipeUnlocks:
   - WeaponProtoKineticAccelerator
   - ShuttleGunKineticCircuitboard
@@ -23,6 +25,8 @@
   discipline: Arsenal
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 4,0
   recipeUnlocks:
   - BoxShotgunIncendiary
   - MagazineRifleIncendiary
@@ -44,6 +48,8 @@
   discipline: Arsenal
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 4,6
   recipeUnlocks:
   - WeaponLaserCarbine
 
@@ -56,6 +62,8 @@
   discipline: Arsenal
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 4,2
   recipeUnlocks:
   - BoxShellTranquilizer
   - BoxBeanbag
@@ -71,6 +79,8 @@
   discipline: Arsenal
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 4,5
   recipeUnlocks:
   - MagazineRifleUranium
   - MagazinePistolUranium
@@ -92,6 +102,8 @@
   discipline: Arsenal
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 4,1
   recipeUnlocks:
   - SignallerAdvanced
   - SignalTrigger
@@ -112,6 +124,8 @@
   discipline: Arsenal
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 4,4
   recipeUnlocks:
   - ClothingBackpackElectropack
 
@@ -126,6 +140,10 @@
   discipline: Arsenal
   tier: 2
   cost: 8000
+  page: Technologies
+  position: 5,2
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - Truncheon
   - TelescopicShield
@@ -140,6 +158,10 @@
   discipline: Arsenal
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 5,6
+  technologyPrerequisites:
+  - WeaponizedLaserManipulation
   recipeUnlocks:
   - WeaponLaserCannon
 
@@ -152,6 +174,10 @@
   discipline: Arsenal
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 5,5
+  technologyPrerequisites:
+  - WeaponizedLaserManipulation
   recipeUnlocks:
   - WeaponXrayCannon
 
@@ -164,6 +190,10 @@
   discipline: Arsenal
   tier: 2
   cost: 7500
+  page: Technologies
+  position: 5,3
+  technologyPrerequisites:
+  - SalvageWeapons
   recipeUnlocks:
   - PKAUpgradeDamage
   - PKAUpgradeRange
@@ -178,6 +208,8 @@
   discipline: Arsenal
   tier: 2
   cost: 10500
+  page: Technologies
+  position: 5,1
   recipeUnlocks:
   - PowerCageRechargerCircuitboard
   - PowerCageSmall
@@ -190,6 +222,7 @@
   - ShuttleGunFriendshipCircuitboard
   technologyPrerequisites:
   - SalvageWeapons
+  - ExplosiveTechnology
 
 - type: technology
   id: DualWieldingTechnology
@@ -200,6 +233,10 @@
   discipline: Arsenal
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 5,4
+  technologyPrerequisites:
+  - SpecialMeans
   recipeUnlocks:
   - ClothingBackpackHarmpack
 
@@ -214,6 +251,10 @@
   discipline: Arsenal
   tier: 3
   cost: 15000
+  page: Technologies
+  position: 6,6
+  technologyPrerequisites:
+  - ConcentratedLaserWeaponry
   recipeUnlocks:
   - WeaponAdvancedLaser
   - PortableRecharger
@@ -227,6 +268,10 @@
   discipline: Arsenal
   tier: 3
   cost: 15000
+  page: Technologies
+  position: 6,5
+  technologyPrerequisites:
+  - WaveParticleHarnessing
   recipeUnlocks:
   - WeaponTemperatureGun
 
@@ -239,6 +284,8 @@
   discipline: Arsenal
   tier: 3
   cost: 15000
+  page: Technologies
+  position: 6,1
   recipeUnlocks:
   - GrenadeEMP
   - PowerCageHigh

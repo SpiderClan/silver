@@ -26,6 +26,24 @@ public sealed partial class TechnologyDatabaseComponent : Component
     public List<ProtoId<TechDisciplinePrototype>> SupportedDisciplines = new();
 
     /// <summary>
+    /// Pages of the research tree this server has locked.
+    /// Technologies on a locked page can't be researched with this server.
+    /// Pages that are not listed are open.
+    /// </summary>
+    [AutoNetworkedField]
+    [DataField]
+    public List<ProtoId<TechPagePrototype>> LockedPages = new();
+
+    /// <summary>
+    /// Kinds of research points this server has locked.
+    /// A technology that costs a locked kind can't be researched with this server, and the consoles of the server
+    /// do not show that kind. The points already on the server stay. Kinds that are not listed are open.
+    /// </summary>
+    [AutoNetworkedField]
+    [DataField]
+    public List<ProtoId<ResearchPointPrototype>> LockedPointTypes = new();
+
+    /// <summary>
     /// The ids of all the technologies which have been unlocked.
     /// </summary>
     [AutoNetworkedField]

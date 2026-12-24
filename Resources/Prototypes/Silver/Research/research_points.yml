@@ -1,0 +1,20 @@
+# Kinds of research points. A research server keeps an amount of each kind, a technology costs some of them,
+# and the research console shows every kind its server has not locked: the default kind first, then the
+# others by "order" and id, each with its own name and the color of its numbers.
+#
+# ResearchPoints is the plain research points and has to exist. Its amount is "points" of the ResearchServer
+# component, its price is "cost" of a technology. Every other kind has its amount in "extraPoints" of the
+# ResearchServer component and its price in "extraCosts" of a technology.
+#
+# A server locks a kind with "lockedPointTypes" of its TechnologyDatabase component, the same way it locks
+# pages with "lockedPages". Technologies that cost a locked kind can't be researched with that server.
+
+- type: researchPoint
+  id: ResearchPoints
+  name: research-console-counter-points
+  color: "#9370db"
+
+- type: researchPoint
+  id: GlitterResearchPoints
+  name: Сияющая энергия
+  color: "#BEE3F8"

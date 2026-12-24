@@ -1,4 +1,5 @@
 using Content.Shared.DeviceLinking;
+using Content.Shared.Research.Prototypes;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -39,6 +40,13 @@ public sealed partial class AnalysisConsoleComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<SourcePortPrototype> LinkingPort = "ArtifactAnalyzerSender";
+
+    /// <summary>
+    /// The kind of research points that extracting an artifact gives to the server.
+    /// The default kind is the plain research points.
+    /// </summary>
+    [DataField]
+    public ProtoId<ResearchPointPrototype> PointType = ResearchPointPrototype.DefaultId;
 }
 
 [Serializable, NetSerializable]

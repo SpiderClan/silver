@@ -69,6 +69,9 @@ public abstract partial class SharedResearchSystem : EntitySystem
         if (tech.Hidden)
             return false;
 
+        if (IsTechnologyPageLocked(component, tech))
+            return false;
+
         if (!component.SupportedDisciplines.Contains(tech.Discipline))
             return false;
 
@@ -85,6 +88,24 @@ public abstract partial class SharedResearchSystem : EntitySystem
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Whether the technology is on a page of the research tree that this database has locked.
+    /// Technologies without a page are never locked.
+    /// </summary>
+    public bool IsTechnologyPageLocked(TechnologyDatabaseComponent component, TechnologyPrototype tech)
+    {
+        return tech.Page is { } page && component.LockedPages.Contains(page);
+    }
+
+    /// <summary>
+    /// Whether a kind of research points is locked on this database.
+    /// A technology that costs a locked kind can't be researched.
+    /// </summary>
+    public bool IsPointTypeLocked(TechnologyDatabaseComponent component, ProtoId<ResearchPointPrototype> point)
+    {
+        return component.LockedPointTypes.Contains(point);
     }
 
     public Dictionary<string, int> GetDisciplineTiers(TechnologyDatabaseComponent component)

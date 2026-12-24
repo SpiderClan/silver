@@ -9,6 +9,8 @@
   discipline: CivilianServices
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 12,5
   recipeUnlocks:
   - BoxLighttube
   - BoxExteriorLighttube
@@ -30,6 +32,8 @@
   discipline: CivilianServices
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 12,3
   recipeUnlocks:
   - SeedExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard
@@ -44,6 +48,8 @@
   discipline: CivilianServices
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 12,2
   recipeUnlocks:
   - HamtrHarness
   - HamtrLArm
@@ -64,6 +70,8 @@
   discipline: CivilianServices
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 12,1
   recipeUnlocks:
   - SurveillanceCameraRouterCircuitboard
   - SurveillanceCameraWirelessRouterCircuitboard
@@ -83,6 +91,8 @@
   discipline: CivilianServices
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 12,0
   recipeUnlocks:
     - ComputerTelevisionCircuitboard
     - SynthesizerInstrument
@@ -99,6 +109,8 @@
   discipline: CivilianServices
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 12,4
   recipeUnlocks:
   - FatExtractorMachineCircuitboard
   - BiofabricatorMachineCircuitboard
@@ -115,6 +127,10 @@
   discipline: CivilianServices
   tier: 2
   cost: 5000
+  page: Technologies
+  position: 13,3
+  technologyPrerequisites:
+  - Hydroponics
   recipeUnlocks:
   - FauxTileAstroGrass
   - FauxTileMowedAstroGrass
@@ -137,6 +153,10 @@
   discipline: CivilianServices
   tier: 2
   cost: 7500
+  page: Technologies
+  position: 13,4
+  technologyPrerequisites:
+  - MeatManipulation
   recipeUnlocks:
   - StasisBedMachineCircuitboard
   - CryoPodMachineCircuitboard
@@ -152,6 +172,8 @@
   discipline: CivilianServices
   tier: 2
   cost: 5000
+  page: Technologies
+  position: 13,7
   recipeUnlocks:
   - BorgModuleAdvancedTopical
   - AdvancedJetInjector
@@ -165,6 +187,8 @@
   discipline: CivilianServices
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 13,1
   recipeUnlocks:
   - AdvMopItem
   - MegaSprayBottle
@@ -180,6 +204,10 @@
   discipline: CivilianServices
   tier: 2
   cost: 7500
+  page: Technologies
+  position: 13,2
+  technologyPrerequisites:
+  - CritterMechs
   recipeUnlocks:
   - HonkerHarness
   - HonkerLArm
@@ -200,6 +228,8 @@
   discipline: CivilianServices
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 13,5
   recipeUnlocks:
   - WeaponSprayNozzle
   - ClothingBackpackWaterTank
@@ -213,6 +243,8 @@
   discipline: CivilianServices
   tier: 2
   cost: 15000
+  page: Technologies
+  position: 13,6
   recipeUnlocks:
   - CargoTelepadMachineCircuitboard
 
@@ -225,6 +257,10 @@
   discipline: CivilianServices
   tier: 2
   cost: 4000
+  page: Technologies
+  position: 13,0
+  technologyPrerequisites:
+  - AdvancedEntertainment
   recipeUnlocks:
   - PushHorn
   - BorgModuleAdvancedClowning
@@ -240,6 +276,8 @@
   discipline: CivilianServices
   tier: 3
   cost: 10000
+  page: Technologies
+  position: 14,0
   recipeUnlocks:
   - ClothingShoesBootsSpeed
 
@@ -252,6 +290,10 @@
   discipline: CivilianServices
   tier: 3
   cost: 10000
+  page: Technologies
+  position: 14,4
+  technologyPrerequisites:
+  - BiochemicalStasis
   recipeUnlocks:
   - BluespaceBeaker
   - SyringeBluespace
@@ -265,6 +307,10 @@
   discipline: CivilianServices
   tier: 3
   cost: 15000
+  page: Technologies
+  position: 14,7
+  technologyPrerequisites:
+  - MechanizedTreatment
   recipeUnlocks:
   - LauncherSyringe
   - MiniSyringe

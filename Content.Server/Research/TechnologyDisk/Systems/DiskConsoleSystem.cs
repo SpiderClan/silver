@@ -3,6 +3,7 @@ using Content.Server.Research.TechnologyDisk.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Research;
 using Content.Shared.Research.Components;
+using Content.Shared.Research.Prototypes;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Timing;
@@ -21,6 +22,7 @@ public sealed partial class DiskConsoleSystem : EntitySystem
     {
         SubscribeLocalEvent<DiskConsoleComponent, DiskConsolePrintDiskMessage>(OnPrintDisk);
         SubscribeLocalEvent<DiskConsoleComponent, ResearchServerPointsChangedEvent>(OnPointsChanged);
+        SubscribeLocalEvent<DiskConsoleComponent, ResearchServerExtraPointsChangedEvent>(OnExtraPointsChanged);
         SubscribeLocalEvent<DiskConsoleComponent, ResearchRegistrationChangedEvent>(OnRegistrationChanged);
         SubscribeLocalEvent<DiskConsoleComponent, BeforeActivatableUIOpenEvent>(OnBeforeUiOpen);
 
@@ -50,10 +52,10 @@ public sealed partial class DiskConsoleSystem : EntitySystem
         if (!_research.TryGetClientServer(uid, out var server, out var serverComp))
             return;
 
-        if (serverComp.Points < component.PricePerDisk)
+        if (_research.GetPoints(serverComp, component.PointType) < component.PricePerDisk)
             return;
 
-        _research.ModifyServerPoints(server.Value, -component.PricePerDisk, serverComp);
+        _research.ModifyServerPoints(server.Value, -component.PricePerDisk, component.PointType, serverComp);
         _audio.PlayPvs(component.PrintSound, uid);
 
         var printing = EnsureComp<DiskConsolePrintingComponent>(uid);
@@ -62,6 +64,11 @@ public sealed partial class DiskConsoleSystem : EntitySystem
     }
 
     private void OnPointsChanged(EntityUid uid, DiskConsoleComponent component, ref ResearchServerPointsChangedEvent args)
+    {
+        UpdateUserInterface(uid, component);
+    }
+
+    private void OnExtraPointsChanged(EntityUid uid, DiskConsoleComponent component, ref ResearchServerExtraPointsChangedEvent args)
     {
         UpdateUserInterface(uid, component);
     }
@@ -84,13 +91,14 @@ public sealed partial class DiskConsoleSystem : EntitySystem
         var totalPoints = 0;
         if (_research.TryGetClientServer(uid, out _, out var server))
         {
-            totalPoints = server.Points;
+            totalPoints = _research.GetPoints(server, component.PointType);
         }
 
         var canPrint = !(TryComp<DiskConsolePrintingComponent>(uid, out var printing) && printing.FinishTime >= _timing.CurTime) &&
                        totalPoints >= component.PricePerDisk;
 
-        var state = new DiskConsoleBoundUserInterfaceState(totalPoints, component.PricePerDisk, canPrint);
+        var pointName = ProtoMan.Index(component.PointType).Name;
+        var state = new DiskConsoleBoundUserInterfaceState(totalPoints, component.PricePerDisk, canPrint, pointName);
         _ui.SetUiState(uid, DiskConsoleUiKey.Key, state);
     }
 

@@ -9,6 +9,8 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 0,6
   recipeUnlocks:
   - MiningDrill
   - MineralScannerEmpty
@@ -25,6 +27,8 @@
   discipline: Industrial
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 0,7
   recipeUnlocks:
   - RadarConsoleCircuitboard
   - HandHeldMassScanner
@@ -38,6 +42,8 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 0,0
   recipeUnlocks:
   - PowerCellHigh
   - TurboItemRechargerCircuitboard
@@ -52,6 +58,8 @@
   discipline: Industrial
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 0,3
   recipeUnlocks:
   - FlatpackerMachineCircuitboard
 
@@ -64,6 +72,8 @@
   discipline: Industrial
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 0,2
   recipeUnlocks:
   - AutolatheHyperConvectionMachineCircuitboard
   - ProtolatheHyperConvectionMachineCircuitboard
@@ -79,6 +89,8 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 0,4
   recipeUnlocks:
   - PortableGeneratorPacmanMachineCircuitboard
   - PortableGeneratorSuperPacmanMachineCircuitboard
@@ -96,6 +108,8 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 0,1
   recipeUnlocks:
   - ThermomachineFreezerMachineCircuitBoard
   - GasRecyclerMachineCircuitboard
@@ -109,6 +123,8 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 0,5
   recipeUnlocks:
   - RipleyHarness
   - RipleyLArm
@@ -130,6 +146,11 @@
   discipline: Industrial
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 1,4
+  technologyPrerequisites:
+  - SpaceScanning
+  - PowerGeneration
   recipeUnlocks:
   - ShuttleConsoleCircuitboard
   - ThrusterMachineCircuitboard
@@ -145,6 +166,8 @@
   discipline: Industrial
   tier: 2
   cost: 7500
+  page: Technologies
+  position: 1,1
   recipeUnlocks:
   - HellfireFreezerMachineCircuitBoard
   - PortableScrubberMachineCircuitBoard
@@ -161,6 +184,10 @@
   discipline: Industrial
   tier: 2
   cost: 10000
+  page: Technologies
+  position: 1,2
+  technologyPrerequisites:
+  - IndustrialEngineering
   recipeUnlocks:
     - WelderExperimental
     - PowerDrill
@@ -178,6 +205,10 @@
   discipline: Industrial
   tier: 2
   cost: 12500
+  page: Technologies
+  position: 1,6
+  technologyPrerequisites:
+  - SalvageEquipment
   recipeUnlocks:
     - OreBagOfHolding
     - MiningDrillDiamond
@@ -196,6 +227,10 @@
   discipline: Industrial
   tier: 3
   cost: 15000
+  page: Technologies
+  position: 2,6
+  technologyPrerequisites:
+  - MassExcavation
   recipeUnlocks:
   - ClothingBackpackHolding
   - ClothingBackpackSatchelHolding
@@ -210,6 +245,8 @@
   discipline: Industrial
   tier: 3
   cost: 10000
+  page: Technologies
+  position: 2,0
   recipeUnlocks:
   - PowerCellMicroreactor
   - PowerCellHyper

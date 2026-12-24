@@ -19,6 +19,8 @@ public sealed partial class ResearchSystem
         primaryDb.MainDiscipline = otherDb.MainDiscipline;
         primaryDb.CurrentTechnologyCards = otherDb.CurrentTechnologyCards;
         primaryDb.SupportedDisciplines = otherDb.SupportedDisciplines;
+        primaryDb.LockedPages = otherDb.LockedPages;
+        primaryDb.LockedPointTypes = otherDb.LockedPointTypes;
         primaryDb.UnlockedTechnologies = otherDb.UnlockedTechnologies;
         primaryDb.UnlockedRecipes = otherDb.UnlockedRecipes;
 
@@ -82,11 +84,76 @@ public sealed partial class ResearchSystem
 
         AddTechnology(serverEnt.Value, prototype);
         TrySetMainDiscipline(prototype, serverEnt.Value);
-        ModifyServerPoints(serverEnt.Value, -prototype.Cost);
+
+        // Every kind of points the technology costs. CanServerUnlockTechnology has already checked there is enough.
+        foreach (var (point, amount) in prototype.GetCosts())
+        {
+            ModifyServerPoints(serverEnt.Value, -amount, point);
+        }
+
         UpdateTechnologyCards(serverEnt.Value);
 
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(user):player} unlocked {prototype.ID} (discipline: {prototype.Discipline}, tier: {prototype.Tier}) at {ToPrettyString(client)}, for server {ToPrettyString(serverEnt.Value)}.");
+        return true;
+    }
+
+    /// <summary>
+    /// Locks or opens a page of the research tree on a research server.
+    /// Technologies on a locked page can't be researched with that server.
+    /// </summary>
+    /// <returns>Whether the page was changed. False if it was already in the requested state.</returns>
+    [PublicAPI]
+    public bool SetPageLocked(EntityUid uid, ProtoId<TechPagePrototype> page, bool locked, TechnologyDatabaseComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return false;
+
+        if (component.LockedPages.Contains(page) == locked)
+            return false;
+
+        // The consoles of the server share this list, so it is changed in place.
+        if (locked)
+            component.LockedPages.Add(page);
+        else
+            component.LockedPages.Remove(page);
+
+        Dirty(uid, component);
+
+        // Technologies of a locked page must not be offered as cards.
+        UpdateTechnologyCards(uid, component);
+
+        // Makes the consoles of the server sync with it and refresh their windows.
+        var ev = new TechnologyDatabaseModifiedEvent();
+        RaiseLocalEvent(uid, ref ev);
+        return true;
+    }
+
+    /// <summary>
+    /// Locks or opens a kind of research points on a research server.
+    /// Technologies that cost a locked kind can't be researched with that server, and its consoles do not show it.
+    /// </summary>
+    /// <returns>Whether the kind was changed. False if it was already in the requested state.</returns>
+    [PublicAPI]
+    public bool SetPointTypeLocked(EntityUid uid, ProtoId<ResearchPointPrototype> point, bool locked, TechnologyDatabaseComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return false;
+
+        if (component.LockedPointTypes.Contains(point) == locked)
+            return false;
+
+        // The consoles of the server share this list, so it is changed in place.
+        if (locked)
+            component.LockedPointTypes.Add(point);
+        else
+            component.LockedPointTypes.Remove(point);
+
+        Dirty(uid, component);
+
+        // Makes the consoles of the server sync with it and refresh their windows.
+        var ev = new TechnologyDatabaseModifiedEvent();
+        RaiseLocalEvent(uid, ref ev);
         return true;
     }
 
@@ -148,14 +215,26 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref client, ref database, false))
             return false;
 
-        if (!TryGetClientServer(uid, out _, out var serverComp, client))
+        if (!TryGetClientServer(uid, out var serverUid, out var serverComp, client))
             return false;
 
         if (!IsTechnologyAvailable(database, technology))
             return false;
 
-        if (technology.Cost > serverComp.Points)
+        // The console only holds a copy of the server's database, so a locked page is checked on the server itself.
+        if (TryComp<TechnologyDatabaseComponent>(serverUid, out var serverDatabase)
+            && IsTechnologyPageLocked(serverDatabase, technology))
             return false;
+
+        // Every kind of points the technology costs has to be open on the server and there has to be enough of it.
+        foreach (var (point, amount) in technology.GetCosts())
+        {
+            if (amount > 0 && serverDatabase != null && IsPointTypeLocked(serverDatabase, point))
+                return false;
+
+            if (amount > GetPoints(serverComp, point))
+                return false;
+        }
 
         return true;
     }
@@ -167,6 +246,8 @@ public sealed partial class ResearchSystem
         component.MainDiscipline = null;
         component.CurrentTechnologyCards = new List<string>();
         component.SupportedDisciplines = new List<ProtoId<TechDisciplinePrototype>>();
+        component.LockedPages = new List<ProtoId<TechPagePrototype>>();
+        component.LockedPointTypes = new List<ProtoId<ResearchPointPrototype>>();
         component.UnlockedTechnologies = new List<ProtoId<TechnologyPrototype>>();
         component.UnlockedRecipes = new List<ProtoId<LatheRecipePrototype>>();
         Dirty(uid, component);
