@@ -21,7 +21,7 @@ namespace Content.Server.Silver.ReverseEngineering;
 /// Logic of the reverse engineering machine: item loading, processing cycles, safety mode,
 /// item destruction and technology disk printing.
 /// </summary>
-public sealed class ReverseEngineeringSystem : EntitySystem
+public sealed partial class ReverseEngineeringSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
