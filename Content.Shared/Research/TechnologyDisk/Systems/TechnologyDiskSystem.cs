@@ -93,6 +93,65 @@ public sealed partial class TechnologyDiskSystem : EntitySystem
     }
 
     /// <summary>
+    /// Forces the disk to contain exactly the given recipe, see <see cref="SetRecipes"/>.
+    /// </summary>
+    public void SetRecipe(Entity<TechnologyDiskComponent> ent, ProtoId<LatheRecipePrototype> recipe)
+    {
+        var recipes = new List<ProtoId<LatheRecipePrototype>>();
+        recipes.Add(recipe);
+        SetRecipes(ent, recipes);
+    }
+
+    /// <summary>
+    /// Forces the disk to contain exactly the given recipes, replacing any randomly picked one.
+    /// For every recipe the lowest tier technology that unlocks it is found, and the disk takes the tier and discipline
+    /// of the most advanced of those, so a disk is as advanced (and as expensive) as its best recipe.
+    /// If no technology unlocks any of the recipes, tier and discipline are cleared, so the disk doesn't show
+    /// a random tier that has nothing to do with its recipes.
+    /// </summary>
+    public void SetRecipes(Entity<TechnologyDiskComponent> ent, IReadOnlyList<ProtoId<LatheRecipePrototype>> recipes)
+    {
+        TechnologyPrototype? chosen = null;
+        foreach (var recipe in recipes)
+        {
+            TechnologyPrototype? best = null;
+            foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
+            {
+                if (!tech.RecipeUnlocks.Contains(recipe))
+                    continue;
+
+                if (best == null || tech.Tier < best.Tier)
+                    best = tech;
+            }
+
+            if (best != null && (chosen == null || best.Tier > chosen.Tier))
+                chosen = best;
+        }
+
+        // Not a collection expression: for List<T> the compiler emits CollectionsMarshal.SetCount, which the client sandbox forbids.
+        ent.Comp.Recipes = new List<ProtoId<LatheRecipePrototype>>();
+        foreach (var recipe in recipes)
+        {
+            ent.Comp.Recipes.Add(recipe);
+        }
+
+        if (chosen != null)
+        {
+            ent.Comp.Tier = chosen.Tier;
+            ent.Comp.Discipline = chosen.Discipline;
+        }
+        else
+        {
+            ent.Comp.Tier = null;
+            ent.Comp.Discipline = null;
+        }
+
+        Dirty(ent);
+        _nameModifier.RefreshNameModifiers(ent.Owner);
+        TrySetVisuals(ent);
+    }
+
+    /// <summary>
     /// Attempts to set tier and discipline visuals based on chosen tier and discipline.
     /// </summary>
     private void TrySetVisuals(Entity<TechnologyDiskComponent> ent)
