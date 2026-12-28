@@ -70,7 +70,7 @@ public sealed partial class ServerAnomalySystem
         if (!this.IsPowered(ent, EntityManager) || ent.Comp.Anomaly is not {} anomaly)
             return;
 
-        args.Points += (int) (GetAnomalyPointValue(anomaly) * ent.Comp.PointMultiplier);
+        args.Add(ent.Comp.PointType, (int) (GetAnomalyPointValue(anomaly) * ent.Comp.PointMultiplier));
     }
 
     [SubscribeLocalEvent]

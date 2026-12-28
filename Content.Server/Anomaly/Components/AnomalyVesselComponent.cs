@@ -1,5 +1,7 @@
 using Content.Shared.Anomaly;
+using Content.Shared.Research.Prototypes;
 using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.Anomaly.Components;
@@ -25,6 +27,12 @@ public sealed partial class AnomalyVesselComponent : Component
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public float PointMultiplier = 1;
+
+    /// <summary>
+    /// The kind of research points the vessel makes. The default kind is the plain research points.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public ProtoId<ResearchPointPrototype> PointType = ResearchPointPrototype.DefaultId;
 
     /// <summary>
     /// The maximum time between each beep

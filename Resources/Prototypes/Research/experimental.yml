@@ -9,6 +9,10 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 8,4
+  technologyPrerequisites:
+  - BasicXenoArcheology
   recipeUnlocks:
   - ProximitySensor
 
@@ -21,6 +25,10 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 7,4
+  technologyPrerequisites:
+  - BasicXenoArcheology
   recipeUnlocks:
   - AnomalyScanner
   - AnomalyLocator
@@ -37,6 +45,8 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 7,5
   recipeUnlocks:
   - NodeScanner
   - AnalysisComputerCircuitboard
@@ -51,6 +61,10 @@
   discipline: Experimental
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 6,4
+  technologyPrerequisites:
+  - BasicXenoArcheology
   recipeUnlocks:
   - TechDiskComputerCircuitboard
 
@@ -63,6 +77,10 @@
   discipline: Experimental
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 8,3
+  technologyPrerequisites:
+  - BasicRobotics
   recipeUnlocks:
   - ClothingShoesBootsMagSci
   - ClothingShoesBootsMoon
@@ -76,6 +94,10 @@
   discipline: Experimental
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 10,4
+  technologyPrerequisites:
+  - PowerGeneration
   recipeUnlocks:
   - WeaponGauntletGorilla
 
@@ -88,8 +110,12 @@
     sprite: Structures/Machines/artifact_crusher.rsi
     state: icon
   discipline: Experimental
-  tier: 2
+  tier: 1
   cost: 5000
+  page: Technologies
+  position: 6,3
+  technologyPrerequisites:
+  - BasicAnomalousResearch
   recipeUnlocks:
   - ArtifactCrusherMachineCircuitboard
 
@@ -100,14 +126,16 @@
     sprite: Structures/Machines/anomaly_sync.rsi
     state: base
   discipline: Experimental
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 7,2
+  technologyPrerequisites:
+  - BasicAnomalousResearch
   recipeUnlocks:
   - WeaponPistolCHIMP
   - AnomalySynchronizerCircuitboard
   - AnomalyVesselExperimentalCircuitboard
-  technologyPrerequisites:
-  - BasicAnomalousResearch
 
 - type: technology
   id: DeterrenceTechnologies
@@ -116,8 +144,12 @@
     sprite: Objects/Weapons/Guns/Battery/particle_decelerator.rsi
     state: base
   discipline: Experimental
-  tier: 2
+  tier: 1
   cost: 7500
+  page: Technologies
+  position: 8,1
+  technologyPrerequisites:
+  - MagnetsTech
   recipeUnlocks:
   - WeaponParticleDecelerator
   - HoloprojectorField
@@ -129,8 +161,13 @@
     sprite: Objects/Weapons/Guns/Launchers/tether_gun.rsi
     state: base
   discipline: Experimental
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 8,0
+  technologyPrerequisites:
+  - DeterrenceTechnologies
+  - AdvancedRiotControl
   recipeUnlocks:
     - WeaponForceGun
     - WeaponTetherGun
@@ -144,8 +181,12 @@
     sprite: Objects/Devices/swapper.rsi
     state: icon
   discipline: Experimental
-  tier: 3
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 6,2
+  technologyPrerequisites:
+  - AbnormalArtifactManipulation
   recipeUnlocks:
   - DeviceQuantumSpinInverter
 
@@ -156,8 +197,12 @@
     sprite: Objects/Devices/desynchronizer.rsi
     state: icon
   discipline: Experimental
-  tier: 3
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 7,1
+  technologyPrerequisites:
+  - AdvancedAnomalyResearch
   recipeUnlocks:
   - DeviceDesynchronizer
 
@@ -168,8 +213,14 @@
     sprite: Effects/portal.rsi
     state: portal-artifact
   discipline: Experimental
-  tier: 3
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 6,1
+  technologyPrerequisites:
+  - AdvancedAnomalyResearch
+  - BluespaceCargoTransport
+  - QuantumLeaping
   recipeUnlocks:
   - StationTeleportersControlCircuitboard
   - StationTeleporterMachineCircuitboard
