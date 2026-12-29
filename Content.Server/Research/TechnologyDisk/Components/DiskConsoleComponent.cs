@@ -1,3 +1,4 @@
+using Content.Shared.Research.Prototypes;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -11,6 +12,12 @@ public sealed partial class DiskConsoleComponent : Component
     /// </summary>
     [DataField]
     public int PricePerDisk = 1000;
+
+    /// <summary>
+    /// The kind of research points a disk is paid with. The default kind is the plain research points.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public ProtoId<ResearchPointPrototype> PointType = ResearchPointPrototype.DefaultId;
 
     /// <summary>
     /// The prototype of what's being printed

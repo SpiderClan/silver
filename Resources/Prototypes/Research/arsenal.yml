@@ -9,6 +9,10 @@
   discipline: Arsenal
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 18,4
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - WeaponProtoKineticAccelerator
   - ShuttleGunKineticCircuitboard
@@ -23,6 +27,10 @@
   discipline: Arsenal
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 21,4
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - BoxShotgunIncendiary
   - MagazineRifleIncendiary
@@ -44,6 +52,10 @@
   discipline: Arsenal
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 20,4
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - WeaponLaserCarbine
 
@@ -56,6 +68,8 @@
   discipline: Arsenal
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 16,5
   recipeUnlocks:
   - BoxShellTranquilizer
   - BoxBeanbag
@@ -71,6 +85,10 @@
   discipline: Arsenal
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 21,3
+  technologyPrerequisites:
+  - DraconicMunitions
   recipeUnlocks:
   - MagazineRifleUranium
   - MagazinePistolUranium
@@ -92,6 +110,10 @@
   discipline: Arsenal
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 19,4
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - SignallerAdvanced
   - SignalTrigger
@@ -112,6 +134,10 @@
   discipline: Arsenal
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 17,4
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - ClothingBackpackElectropack
 
@@ -124,8 +150,12 @@
     sprite: Objects/Weapons/Melee/truncheon.rsi
     state: icon
   discipline: Arsenal
-  tier: 2
+  tier: 1
   cost: 8000
+  page: Technologies
+  position: 16,4
+  technologyPrerequisites:
+  - NonlethalAmmunition
   recipeUnlocks:
   - Truncheon
   - TelescopicShield
@@ -138,8 +168,12 @@
     sprite: Objects/Weapons/Guns/Battery/laser_cannon.rsi
     state: icon
   discipline: Arsenal
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 21,2
+  technologyPrerequisites:
+  - WeaponizedLaserManipulation
   recipeUnlocks:
   - WeaponLaserCannon
 
@@ -150,8 +184,12 @@
     sprite: Objects/Weapons/Guns/Battery/xray.rsi
     state: icon
   discipline: Arsenal
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 20,2
+  technologyPrerequisites:
+  - WeaponizedLaserManipulation
   recipeUnlocks:
   - WeaponXrayCannon
 
@@ -162,8 +200,13 @@
     sprite: Objects/Tools/upgrade.rsi
     state: display
   discipline: Arsenal
-  tier: 2
+  tier: 1
   cost: 7500
+  page: Technologies
+  position: 18,3
+  technologyPrerequisites:
+  - SalvageWeapons
+  - SalvageEquipment
   recipeUnlocks:
   - PKAUpgradeDamage
   - PKAUpgradeRange
@@ -176,8 +219,14 @@
     sprite: Structures/Power/cage_recharger.rsi
     state: full
   discipline: Arsenal
-  tier: 2
+  tier: 1
   cost: 10500
+  page: Technologies
+  position: 19,2
+  technologyPrerequisites:
+  - SalvageWeapons
+  - ExplosiveTechnology
+  - Shuttlecraft
   recipeUnlocks:
   - PowerCageRechargerCircuitboard
   - PowerCageSmall
@@ -189,8 +238,6 @@
   - ShuttleGunSvalinnMachineGunCircuitboard
   - ShuttleGunPerforatorCircuitboard
   - ShuttleGunFriendshipCircuitboard
-  technologyPrerequisites:
-  - SalvageWeapons
 
 - type: technology
   id: DualWieldingTechnology
@@ -199,8 +246,13 @@
     sprite: Clothing/Back/Specific/harmpack.rsi
     state: icon
   discipline: Arsenal
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 17,2
+  technologyPrerequisites:
+  - SpecialMeans
+  - MagnetsTech
   recipeUnlocks:
   - ClothingBackpackHarmpack
 
@@ -213,8 +265,13 @@
     sprite: Objects/Weapons/Guns/Battery/advancedlasergun.rsi
     state: icon
   discipline: Arsenal
-  tier: 3
+  tier: 1
   cost: 15000
+  page: Technologies
+  position: 21,0
+  technologyPrerequisites:
+  - ConcentratedLaserWeaponry
+  - OptimizedMicrogalvanism
   recipeUnlocks:
   - WeaponAdvancedLaser
   - PortableRecharger
@@ -226,8 +283,13 @@
     sprite: Objects/Weapons/Guns/Battery/temp_gun.rsi
     state: icon
   discipline: Arsenal
-  tier: 3
+  tier: 1
   cost: 15000
+  page: Technologies
+  position: 20,1
+  technologyPrerequisites:
+  - WaveParticleHarnessing
+  - AdvancedAtmospherics
   recipeUnlocks:
   - WeaponTemperatureGun
 
@@ -238,11 +300,14 @@
     sprite: Objects/Weapons/Guns/Ammunition/Magazine/Grenade/grenade_cartridge.rsi
     state: icon
   discipline: Arsenal
-  tier: 3
+  tier: 1
   cost: 15000
+  page: Technologies
+  position: 19,1
+  technologyPrerequisites:
+  - BasicShuttleArmament
+  - AudioVisualCommunication
   recipeUnlocks:
   - GrenadeEMP
   - PowerCageHigh
   - ShuttleGunDusterCircuitboard
-  technologyPrerequisites:
-  - BasicShuttleArmament

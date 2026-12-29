@@ -20,14 +20,20 @@ namespace Content.Server.Research.Disk
 
         private void OnAfterInteract(EntityUid uid, ResearchDiskComponent component, AfterInteractEvent args)
         {
-            if (!args.CanReach)
+            // A disk queued for deletion is already spent: a second click in the same tick must not add its points again.
+            if (args.Handled || !args.CanReach || EntityManager.IsQueuedForDeletion(uid))
                 return;
 
             if (!TryComp<ResearchServerComponent>(args.Target, out var server))
                 return;
 
-            _research.ModifyServerPoints(args.Target.Value, component.Points, server);
-            _popupSystem.PopupEntity(Loc.GetString("research-disk-inserted", ("points", component.Points)), args.Target.Value, args.User);
+            _research.ModifyServerPoints(args.Target.Value, component.Points, component.PointType, server);
+            _popupSystem.PopupEntity(
+                Loc.GetString("research-disk-inserted",
+                    ("points", component.Points),
+                    ("name", Loc.GetString(ProtoMan.Index(component.PointType).Name))),
+                args.Target.Value,
+                args.User);
             QueueDel(uid);
             args.Handled = true;
         }
@@ -38,7 +44,7 @@ namespace Content.Server.Research.Disk
                 return;
 
             component.Points = ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
-                .Sum(tech => tech.Cost);
+                .Sum(tech => tech.GetCost(component.PointType));
         }
     }
 }
