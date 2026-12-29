@@ -81,6 +81,11 @@ public sealed partial class ResearchSystem
         if (serverComponent.Clients.Contains(client))
             return;
 
+        // A client belongs to one server. Without this, map init can leave an anchored client on two:
+        // it would make points for both and stay in the old list for good.
+        if (clientComponent.Server is { } previous && previous != server)
+            UnregisterClient(client, previous, clientComponent);
+
         serverComponent.Clients.Add(client);
         clientComponent.Server = server;
         SyncClientWithServer(client, clientComponent: clientComponent);

@@ -47,7 +47,8 @@ public sealed partial class ServerAnomalySystem
     [SubscribeLocalEvent]
     private void OnVesselInteractUsing(Entity<AnomalyVesselComponent> ent, ref InteractUsingEvent args)
     {
-        if (ent.Comp.Anomaly != null ||
+        if (args.Handled ||
+            ent.Comp.Anomaly != null ||
             !TryComp<AnomalyScannerComponent>(args.Used, out var scanner) ||
             scanner.ScannedAnomaly is not { } anomaly)
         {
@@ -62,6 +63,7 @@ public sealed partial class ServerAnomalySystem
         _radiation.SetSourceEnabled(ent.Owner, true);
         UpdateVesselAppearance(ent, ent);
         Popup.PopupEntity(Loc.GetString("anomaly-vessel-component-anomaly-assigned"), ent.Owner);
+        args.Handled = true;
     }
 
     [SubscribeLocalEvent]

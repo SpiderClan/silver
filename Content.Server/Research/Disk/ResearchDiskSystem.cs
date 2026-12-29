@@ -20,7 +20,8 @@ namespace Content.Server.Research.Disk
 
         private void OnAfterInteract(EntityUid uid, ResearchDiskComponent component, AfterInteractEvent args)
         {
-            if (!args.CanReach)
+            // A disk queued for deletion is already spent: a second click in the same tick must not add its points again.
+            if (args.Handled || !args.CanReach || EntityManager.IsQueuedForDeletion(uid))
                 return;
 
             if (!TryComp<ResearchServerComponent>(args.Target, out var server))

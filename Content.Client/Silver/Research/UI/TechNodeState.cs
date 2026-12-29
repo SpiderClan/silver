@@ -5,20 +5,8 @@ namespace Content.Client.Silver.Research.UI;
 /// </summary>
 public enum TechNodeState : byte
 {
-    /// <summary>
-    /// Can't be researched now: a prerequisite, a tier or a locked page is in the way.
-    /// </summary>
-    Unavailable,
-
-    /// <summary>
-    /// Can be researched right now.
-    /// </summary>
+    Unavailable, // a prerequisite, a tier or a locked page is in the way
     Available,
-
-    /// <summary>
-    /// Could be researched, but the server has fewer points than the technology costs.
-    /// </summary>
-    NotEnoughPoints,
-
+    NotEnoughPoints, // could be researched, but the server has too few points
     Researched,
 }

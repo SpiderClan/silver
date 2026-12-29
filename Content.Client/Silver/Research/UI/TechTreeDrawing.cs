@@ -107,7 +107,7 @@ public static class TechTreeDrawing
         if (state == TechNodeState.Available)
             return;
 
-        TechTreeStyle.BadgeBox(state, scale).Draw(handle, box, scale);
+        TechTreeStyle.DrawBadge(handle, state, box, scale);
 
         var color = TechTreeStyle.StateColor(state);
         var unit = box.Width;

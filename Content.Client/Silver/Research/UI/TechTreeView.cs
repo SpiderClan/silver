@@ -23,54 +23,7 @@ public sealed class TechTreeView : Control
         float Port,
         Color Color);
 
-    /// <summary>
-    /// The main technologies, the ones that require nothing. The tree is opened on them.
-    /// </summary>
-    private readonly List<TechTreeNode> _roots = new();
-
-    /// <summary>
-    /// The selected technology and everything that has to be researched before it.
-    /// </summary>
-    private readonly HashSet<TechTreeNode> _chain = new();
-
-    private readonly Dictionary<string, TechTreeNode> _nodes = new();
-    private readonly List<Edge> _edges = new();
-
-    /// <summary>
-    /// Scratch space for the corners of one arrow. The client sandbox does not allow stackalloc.
-    /// </summary>
-    private readonly Vector2[] _pathBuffer = new Vector2[6];
-
-    /// <summary>
-    /// Everything that can be panned over, in the coordinates of the tree before panning.
-    /// </summary>
-    private UIBox2 _content;
-
-    /// <summary>
-    /// How far the tree is moved from its own coordinates, in virtual pixels.
-    /// </summary>
-    private Vector2 _offset;
-
-    /// <summary>
-    /// The tree is centered once, when it first gets a size.
-    /// </summary>
-    private bool _centerPending = true;
-
-    private int _zoomStep = TechTreeLayout.DefaultZoomStep;
-
-    /// <summary>
-    /// How big the tree is shown, 1 is 100%.
-    /// </summary>
-    public float Zoom => TechTreeLayout.ZoomSteps[_zoomStep];
-
     public Action? OnZoomChanged;
-
-    private TechTreeNode? _selected;
-    private bool _pressed;
-    private bool _dragging;
-    private Vector2 _pressPosition;
-    private Vector2 _lastPosition;
-    private TechTreeNode? _pressedNode;
 
     /// <summary>
     /// A node was clicked and became the selected one, or a click on empty space cleared the selection.
@@ -78,7 +31,7 @@ public sealed class TechTreeView : Control
     public Action<TechnologyPrototype?>? OnNodeSelected;
 
     /// <summary>
-    /// The button was held on a technology that can be researched for <see cref="TechTreeLayout.HoldDuration"/>.
+    /// The button was held on an available technology for <see cref="TechTreeLayout.HoldDuration"/>.
     /// The server checks everything again, the node only changes when the server says it is researched.
     /// </summary>
     public Action<TechnologyPrototype>? OnResearchRequested;
@@ -88,45 +41,55 @@ public sealed class TechTreeView : Control
     /// </summary>
     public bool CanResearch = true;
 
-    // The node the button is being held on, and how long. Once the hold is done the node stays here
-    // until the button is released, so that holding longer does not ask again.
+    private readonly Dictionary<string, TechTreeNode> _nodes = new();
+    private readonly List<Edge> _edges = new();
+
+    // Technologies that require nothing. The tree is opened on them.
+    private readonly List<TechTreeNode> _roots = new();
+
+    // The selected technology and everything that has to be researched before it.
+    private readonly HashSet<TechTreeNode> _chain = new();
+
+    // Scratch space for the corners of one arrow. The client sandbox does not allow stackalloc.
+    private readonly Vector2[] _pathBuffer = new Vector2[6];
+
+    private readonly UIBox2 _content; // everything that can be panned over, before panning
+    private Vector2 _offset; // the pan, in virtual pixels
+    private bool _centerPending = true; // centered once, when the tree first gets a size
+    private int _zoomStep = TechTreeLayout.DefaultZoomStep;
+
+    private TechTreeNode? _selected;
+    private bool _pressed;
+    private bool _dragging;
+    private Vector2 _pressPosition;
+    private Vector2 _lastPosition;
+    private TechTreeNode? _pressedNode;
+
+    // The node the button is being held on. Once the hold is done it stays here until the button
+    // is released, so that holding longer does not ask again.
     private TechTreeNode? _holdNode;
     private float _holdTime;
     private bool _holdDone;
 
+    /// <summary>
+    /// How big the tree is shown, 1 is 100%.
+    /// </summary>
+    public float Zoom => TechTreeLayout.ZoomSteps[_zoomStep];
+
     public TechnologyPrototype? SelectedTechnology => _selected?.Technology;
 
-    public TechTreeView()
+    /// <summary>
+    /// Creates the nodes and arrows of the technologies that have a position.
+    /// </summary>
+    public TechTreeView(
+        IEnumerable<TechnologyPrototype> technologies,
+        SpriteSystem sprite,
+        Func<TechnologyPrototype, Color> getColor)
     {
         MouseFilter = MouseFilterMode.Stop;
 
         // Nodes and arrows must not be drawn over the rest of the window.
         RectClipContent = true;
-    }
-
-    /// <summary>
-    /// Creates the nodes and arrows of the technologies that have a position.
-    /// The pan and the selected technology are kept, if it is still there.
-    /// </summary>
-    public void Build(
-        IEnumerable<TechnologyPrototype> technologies,
-        SpriteSystem sprite,
-        Func<TechnologyPrototype, Color> getColor)
-    {
-        var selectedId = _selected?.Technology.ID;
-        var wasEmpty = _nodes.Count == 0;
-
-        CancelHold();
-
-        RemoveAllChildren();
-        _nodes.Clear();
-        _edges.Clear();
-        _roots.Clear();
-        _chain.Clear();
-        _selected = null;
-        _pressedNode = null;
-        _pressed = false;
-        _dragging = false;
 
         foreach (var technology in technologies)
         {
@@ -139,21 +102,7 @@ public sealed class TechTreeView : Control
         }
 
         BuildEdges(getColor);
-
         _content = TechTreeLayout.ContentBounds(_nodes.Values.Select(node => node.Cell));
-
-        // A tree that had nothing to show has not been centered on anything yet.
-        if (wasEmpty)
-            _centerPending = true;
-
-        if (selectedId != null && _nodes.TryGetValue(selectedId, out var restored))
-        {
-            _selected = restored;
-            restored.SetSelected(true);
-            RecomputeChain();
-        }
-
-        InvalidateArrange();
     }
 
     /// <summary>
@@ -276,10 +225,7 @@ public sealed class TechTreeView : Control
         SetZoomStep(_zoomStep - 1, Size / 2);
     }
 
-    /// <summary>
-    /// Changes the zoom so that the point of the tree under <paramref name="anchor"/> stays where it is,
-    /// as far as the limits of panning allow.
-    /// </summary>
+    // The point of the tree under the anchor stays where it is, as far as the limits of panning allow.
     private void SetZoomStep(int step, Vector2 anchor)
     {
         step = Math.Clamp(step, 0, TechTreeLayout.ZoomSteps.Length - 1);
@@ -362,9 +308,7 @@ public sealed class TechTreeView : Control
         }
     }
 
-    /// <summary>
-    /// Arrows on the way to the selected technology, and the ones to what it opens.
-    /// </summary>
+    // Arrows on the way to the selected technology, and the ones to what it opens.
     private bool IsHighlighted(Edge edge)
     {
         return _chain.Contains(edge.To) || edge.From == _selected;
@@ -401,7 +345,10 @@ public sealed class TechTreeView : Control
 
         // Only a technology that can be researched right now starts a hold.
         if (CanResearch && _pressedNode is { State: TechNodeState.Available } node)
-            StartHold(node);
+        {
+            CancelHold();
+            _holdNode = node;
+        }
 
         args.Handle();
     }
@@ -436,12 +383,6 @@ public sealed class TechTreeView : Control
     {
         base.MouseExited();
         CancelHold();
-    }
-
-    private void StartHold(TechTreeNode node)
-    {
-        CancelHold();
-        _holdNode = node;
     }
 
     private void CancelHold()
@@ -527,9 +468,7 @@ public sealed class TechTreeView : Control
         return null;
     }
 
-    /// <summary>
-    /// Where a node really is on the screen, in pixels, as the engine draws it.
-    /// </summary>
+    // Where a node really is on the screen, in pixels, as the engine draws it.
     private static UIBox2 PixelBox(TechTreeNode node)
     {
         return UIBox2.FromDimensions(node.PixelPosition, node.PixelSize);

@@ -1,3 +1,4 @@
+using Content.Server.Power.EntitySystems;
 using Content.Server.Research.Systems;
 using Content.Server.Research.TechnologyDisk.Components;
 using Content.Shared.UserInterface;
@@ -69,7 +70,8 @@ public sealed partial class DiskConsoleSystem : EntitySystem
 
     private void DoPrintDisk(EntityUid uid, DiskConsoleComponent component)
     {
-        if (HasComp<DiskConsolePrintingComponent>(uid))
+        // The power check is for the verb, which does not go through the window.
+        if (HasComp<DiskConsolePrintingComponent>(uid) || !this.IsPowered(uid, EntityManager))
             return;
 
         if (!_research.TryGetClientServer(uid, out var server, out var serverComp))
@@ -88,12 +90,13 @@ public sealed partial class DiskConsoleSystem : EntitySystem
 
     private void OnPointsChanged(EntityUid uid, DiskConsoleComponent component, ref ResearchServerPointsChangedEvent args)
     {
-        UpdateUserInterface(uid, component);
+        if (component.PointType == ResearchPointPrototype.DefaultId)
+            UpdateIfOpen(uid, component);
     }
 
     private void OnRegistrationChanged(EntityUid uid, DiskConsoleComponent component, ref ResearchRegistrationChangedEvent args)
     {
-        UpdateUserInterface(uid, component);
+        UpdateIfOpen(uid, component);
     }
 
     private void OnBeforeUiOpen(EntityUid uid, DiskConsoleComponent component, BeforeActivatableUIOpenEvent args)
@@ -103,7 +106,15 @@ public sealed partial class DiskConsoleSystem : EntitySystem
 
     private void OnExtraPointsChanged(EntityUid uid, DiskConsoleComponent component, ref ResearchServerExtraPointsChangedEvent args)
     {
-        UpdateUserInterface(uid, component);
+        if (args.Point == component.PointType)
+            UpdateIfOpen(uid, component);
+    }
+
+    // For changes that happen on their own: a closed window gets a fresh state when it is opened.
+    private void UpdateIfOpen(EntityUid uid, DiskConsoleComponent? component = null)
+    {
+        if (_ui.IsUiOpen(uid, DiskConsoleUiKey.Key))
+            UpdateUserInterface(uid, component);
     }
 
     public void UpdateUserInterface(EntityUid uid, DiskConsoleComponent? component = null)
@@ -117,7 +128,7 @@ public sealed partial class DiskConsoleSystem : EntitySystem
             totalPoints = _research.GetPoints(server, component.PointType);
         }
 
-        var canPrint = !(TryComp<DiskConsolePrintingComponent>(uid, out var printing) && printing.FinishTime >= _timing.CurTime) &&
+        var canPrint = !(TryComp<DiskConsolePrintingComponent>(uid, out var printing) && printing.FinishTime > _timing.CurTime) &&
                        totalPoints >= component.PricePerDisk;
 
         var pointName = ProtoMan.Index(component.PointType).Name;
@@ -127,6 +138,6 @@ public sealed partial class DiskConsoleSystem : EntitySystem
 
     private void OnShutdown(EntityUid uid, DiskConsolePrintingComponent component, ref ComponentShutdown args)
     {
-        UpdateUserInterface(uid);
+        UpdateIfOpen(uid);
     }
 }

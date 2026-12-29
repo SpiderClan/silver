@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Client.Lathe;
 using Content.Client.Research;
 using Content.Client.Stylesheets;
@@ -15,24 +16,20 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using System.Linq;
 
 namespace Content.Client.Silver.Research.UI;
 
 /// <summary>
-/// The research console window built around the technology tree.
-/// Three zones: a top panel with counters, a row of page buttons above the selected page of the tree,
-/// and an info panel for the selected technology. Technologies are only selected here, researching them comes later.
+/// The research console window built around the technology tree: counters and server selection on top,
+/// page buttons above the tree of the selected page, and an info panel for the selected technology.
 /// </summary>
 [GenerateTypedNameReferences]
 public sealed partial class ResearchTreeMenu : FancyWindow
 {
-    public Action? OnServerButtonPressed;
+    // The player can put an ID card on or take it off while the window is open.
+    private const float AccessCheckInterval = 0.25f;
 
-    /// <summary>
-    /// A technology was clicked in the tree and became the selected one.
-    /// </summary>
-    public Action<TechnologyPrototype>? OnTechnologySelected;
+    public Action? OnServerButtonPressed;
 
     /// <summary>
     /// The player held the button on a technology long enough: the id of the technology to research.
@@ -42,50 +39,30 @@ public sealed partial class ResearchTreeMenu : FancyWindow
 
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private readonly ResearchSystem _research;
     private readonly SpriteSystem _sprite;
-
-    /// <summary>
-    /// The panel on the right, for the technology selected on the open page.
-    /// </summary>
-    private readonly TechInfoPanel _info;
+    private readonly AccessReaderSystem _accessReader;
 
     public EntityUid Entity;
 
-    [Dependency] private IPlayerManager _player = default!;
+    private readonly TechInfoPanel _info;
+    private readonly RichTextLabel _countersLabel = new();
 
-    private readonly AccessReaderSystem _accessReader;
-
-    /// <summary>
-    /// Shown over the tree while the player has no access to research with this console.
-    /// </summary>
+    // Shown over the tree while the player has no access to research with this console.
     private readonly Label _noAccessLabel;
-
-    // The player can put an ID card on or take it off while the window is open.
-    private const float AccessCheckInterval = 0.25f;
     private float _accessTimer;
 
-    /// <summary>
-    /// The button and the panel of every page.
-    /// </summary>
     private readonly Dictionary<ProtoId<TechPagePrototype>, PageView> _pages = new();
-
     private ProtoId<TechPagePrototype>? _selectedPage;
 
-    /// <summary>
-    /// Pages the connected research server has locked, as of the last UI state.
-    /// </summary>
+    // From the last UI state. A kind of points without a counter is locked on the server.
     private List<ProtoId<TechPagePrototype>> _lockedPages = new();
-
-    /// <summary>
-    /// The counters of the console, one for every kind of points its server has not locked, as of the last UI state.
-    /// A kind of points that is not in the list is locked, so a technology that costs it can't be researched.
-    /// </summary>
     private List<ResearchConsoleCounter> _counters = new();
 
-    // What the node states were last worked out from. The technology database arrives separately from the UI state,
-    // so these tell when it has changed.
+    // What the node states were last worked out from. The technology database arrives separately
+    // from the UI state, so these tell when it has changed.
     private List<ProtoId<TechnologyPrototype>>? _seenUnlocked;
     private int _seenUnlockedCount;
     private List<ProtoId<TechDisciplinePrototype>>? _seenSupported;
@@ -101,8 +78,8 @@ public sealed partial class ResearchTreeMenu : FancyWindow
 
         _research = _entity.System<ResearchSystem>();
         _sprite = _entity.System<SpriteSystem>();
-
         _accessReader = _entity.System<AccessReaderSystem>();
+
         _noAccessLabel = new Label
         {
             Text = Loc.GetString("research-tree-menu-no-access"),
@@ -116,6 +93,7 @@ public sealed partial class ResearchTreeMenu : FancyWindow
 
         _info = new TechInfoPanel(_prototype, _entity, _sprite, _entity.System<LatheSystem>());
         InfoPanel.AddChild(_info);
+        CountersContainer.AddChild(_countersLabel);
 
         ServerButton.OnPressed += _ => OnServerButtonPressed?.Invoke();
 
@@ -151,8 +129,7 @@ public sealed partial class ResearchTreeMenu : FancyWindow
             UpdateAccess();
         }
 
-        // ASSUMPTION: the technology database and the UI state of the console are applied in no fixed order,
-        // so a change of the database is also looked for every frame, not only when the UI state arrives.
+        // The database and the UI state are applied in no fixed order, so the database is watched as well.
         if (IsDatabaseChanged())
             UpdateNodeStates();
     }
@@ -180,25 +157,10 @@ public sealed partial class ResearchTreeMenu : FancyWindow
         var group = new ButtonGroup(isNoneSetAllowed: false);
         foreach (var page in pages)
         {
-            ProtoId<TechPagePrototype> pageId = page.ID;
-
-            var button = new Button
-            {
-                Text = Loc.GetString(page.Name),
-                Group = group,
-            };
-            button.OnPressed += _ => ShowPage(pageId);
-            PageButtons.AddChild(button);
-
-            var (panel, content, lockedLabel, tree) = CreateTreePage();
-            tree.Build(_prototype.EnumeratePrototypes<TechnologyPrototype>()
-                .Where(tech => tech.Page == pageId && tech.Position != null),
-                _sprite,
-                tech => _prototype.Index(tech.Discipline).Color);
-            panel.Visible = false;
-            PageArea.AddChild(panel);
-
-            _pages.Add(pageId, new PageView(page.Name, button, panel, content, lockedLabel, tree));
+            var view = CreatePage(page, group);
+            PageButtons.AddChild(view.Button);
+            PageArea.AddChild(view.Panel);
+            _pages.Add(page.ID, view);
         }
 
         // Added after the pages, so that it is drawn over them.
@@ -224,98 +186,21 @@ public sealed partial class ResearchTreeMenu : FancyWindow
         UpdateNodeStates();
     }
 
-    /// <summary>
-    /// The same check of access the server makes before it researches anything.
-    /// </summary>
-    private void UpdateAccess()
+    private PageView CreatePage(TechPagePrototype page, ButtonGroup group)
     {
-        var hasAccess = _player.LocalEntity is not { } local ||
-                        !_entity.TryGetComponent(Entity, out AccessReaderComponent? access) ||
-                        _accessReader.IsAllowed(local, Entity, access);
+        ProtoId<TechPagePrototype> pageId = page.ID;
 
-        _noAccessLabel.Visible = !hasAccess;
-        foreach (var view in _pages.Values)
+        var button = new Button
         {
-            view.Tree.CanResearch = hasAccess;
-        }
-    }
+            Text = Loc.GetString(page.Name),
+            Group = group,
+        };
+        button.OnPressed += _ => ShowPage(pageId);
 
-    private void ShowPage(ProtoId<TechPagePrototype> pageId)
-    {
-        _selectedPage = pageId;
-
-        foreach (var (id, view) in _pages)
-        {
-            view.Panel.Visible = id == pageId;
-        }
-
-        // Pressing a button of the group releases the others.
-        // The button the user just clicked is already down, so this changes nothing for it.
-        _pages[pageId].Button.Pressed = true;
-
-        // Every page remembers its own selected technology, and the info panel follows the open page.
-        _info.SetTechnology(_pages[pageId].Tree.SelectedTechnology);
-        RefreshInfo();
-    }
-
-    private void SelectTechnology(TechnologyPrototype? technology)
-    {
-        _info.SetTechnology(technology);
-        RefreshInfo();
-
-        if (technology != null)
-            OnTechnologySelected?.Invoke(technology);
-    }
-
-    /// <summary>
-    /// Shows a locked page as locked: a mark on its button and a message instead of the tree.
-    /// Only touches the pages whose lock changed, as the UI state arrives about once a second.
-    /// </summary>
-    private void ApplyLocks()
-    {
-        foreach (var (id, view) in _pages)
-        {
-            var locked = _lockedPages.Contains(id);
-            if (view.Locked == locked)
-                continue;
-
-            view.Locked = locked;
-            view.Content.Visible = !locked;
-            view.LockedLabel.Visible = locked;
-
-            var name = Loc.GetString(view.Name);
-            view.Button.Text = locked
-                ? Loc.GetString("research-tree-menu-page-button-locked", ("name", name))
-                : name;
-        }
-    }
-
-    private void UpdateCounters(List<ResearchConsoleCounter> counters)
-    {
-        // The state arrives about once a second while points are earned, so the label is reused.
-        if (CountersContainer.ChildCount == 0)
-            CountersContainer.AddChild(new RichTextLabel());
-
-        // All the kinds of points in one line, separated by commas, the default kind first.
-        var message = new FormattedMessage();
-        for (var i = 0; i < counters.Count; i++)
-        {
-            if (i > 0)
-                message.AddText(", ");
-
-            var counter = counters[i];
-            message.AddMarkupOrThrow(Loc.GetString("research-tree-menu-counter",
-                ("name", FormattedMessage.EscapeText(Loc.GetString(counter.Name))),
-                ("value", counter.Value),
-                ("color", counter.Color)));
-        }
-
-        ((RichTextLabel) CountersContainer.GetChild(0)).SetMessage(message);
-    }
-
-    private (Control Panel, Control Content, Control LockedLabel, TechTreeView Tree) CreateTreePage()
-    {
-        var tree = new TechTreeView
+        var tree = new TechTreeView(
+            _prototype.EnumeratePrototypes<TechnologyPrototype>().Where(tech => tech.Page == pageId),
+            _sprite,
+            tech => _prototype.Index(tech.Discipline).Color)
         {
             HorizontalExpand = true,
             VerticalExpand = true,
@@ -378,14 +263,90 @@ public sealed partial class ResearchTreeMenu : FancyWindow
         {
             StyleClasses = { StyleClass.PanelDeep },
             Children = { content, lockedLabel },
+            Visible = false,
         };
 
-        return (panel, content, lockedLabel, tree);
+        return new PageView(page.Name, button, panel, content, lockedLabel, tree);
     }
 
-    /// <summary>
-    /// Works out the state of every node of every page from the technology database of the console and its points.
-    /// </summary>
+    // The same check of access the server makes before it researches anything.
+    private void UpdateAccess()
+    {
+        var hasAccess = _player.LocalEntity is not { } local ||
+                        !_entity.TryGetComponent(Entity, out AccessReaderComponent? access) ||
+                        _accessReader.IsAllowed(local, Entity, access);
+
+        _noAccessLabel.Visible = !hasAccess;
+        foreach (var view in _pages.Values)
+        {
+            view.Tree.CanResearch = hasAccess;
+        }
+    }
+
+    private void ShowPage(ProtoId<TechPagePrototype> pageId)
+    {
+        _selectedPage = pageId;
+
+        foreach (var (id, view) in _pages)
+        {
+            view.Panel.Visible = id == pageId;
+        }
+
+        // Pressing a button of the group releases the others.
+        // The button the user just clicked is already down, so this changes nothing for it.
+        _pages[pageId].Button.Pressed = true;
+
+        // Every page remembers its own selected technology, and the info panel follows the open page.
+        SelectTechnology(_pages[pageId].Tree.SelectedTechnology);
+    }
+
+    private void SelectTechnology(TechnologyPrototype? technology)
+    {
+        _info.SetTechnology(technology);
+        RefreshInfo();
+    }
+
+    // A locked page gets a mark on its button and a message instead of the tree.
+    // Only the pages whose lock changed are touched, as the UI state arrives about once a second.
+    private void ApplyLocks()
+    {
+        foreach (var (id, view) in _pages)
+        {
+            var locked = _lockedPages.Contains(id);
+            if (view.Locked == locked)
+                continue;
+
+            view.Locked = locked;
+            view.Content.Visible = !locked;
+            view.LockedLabel.Visible = locked;
+
+            var name = Loc.GetString(view.Name);
+            view.Button.Text = locked
+                ? Loc.GetString("research-tree-menu-page-button-locked", ("name", name))
+                : name;
+        }
+    }
+
+    // All the kinds of points in one line, separated by commas, the default kind first.
+    private void UpdateCounters(List<ResearchConsoleCounter> counters)
+    {
+        var message = new FormattedMessage();
+        for (var i = 0; i < counters.Count; i++)
+        {
+            if (i > 0)
+                message.AddText(", ");
+
+            var counter = counters[i];
+            message.AddMarkupOrThrow(Loc.GetString("research-tree-menu-counter",
+                ("name", FormattedMessage.EscapeText(Loc.GetString(counter.Name))),
+                ("value", counter.Value),
+                ("color", counter.Color)));
+        }
+
+        _countersLabel.SetMessage(message);
+    }
+
+    // Works out the state of every node from the technology database of the console and its points.
     private void UpdateNodeStates()
     {
         if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
@@ -399,51 +360,34 @@ public sealed partial class ResearchTreeMenu : FancyWindow
             {
                 view.Tree.UpdateStates(_ => TechNodeState.Unavailable);
             }
-
-            RefreshInfo();
-            return;
         }
-
-        _seenUnlocked = database.UnlockedTechnologies;
-        _seenUnlockedCount = database.UnlockedTechnologies.Count;
-        _seenSupported = database.SupportedDisciplines;
-        _seenSupportedCount = database.SupportedDisciplines.Count;
-        _seenMainDiscipline = database.MainDiscipline;
-        _seenLocked = database.LockedPages;
-        _seenLockedCount = database.LockedPages.Count;
-
-        var tiers = _research.GetDisciplineTiers(database);
-        foreach (var view in _pages.Values)
+        else
         {
-            view.Tree.UpdateStates(tech => GetNodeState(database, tiers, tech));
+            _seenUnlocked = database.UnlockedTechnologies;
+            _seenUnlockedCount = database.UnlockedTechnologies.Count;
+            _seenSupported = database.SupportedDisciplines;
+            _seenSupportedCount = database.SupportedDisciplines.Count;
+            _seenMainDiscipline = database.MainDiscipline;
+            _seenLocked = database.LockedPages;
+            _seenLockedCount = database.LockedPages.Count;
+
+            var tiers = _research.GetDisciplineTiers(database);
+            foreach (var view in _pages.Values)
+            {
+                view.Tree.UpdateStates(tech => GetNodeState(database, tiers, tech));
+            }
         }
 
-        UpdateInfo(database);
+        RefreshInfo();
     }
 
-    /// <summary>
-    /// Works out the info panel again from the current database. For when only the selection changed.
-    /// </summary>
+    // Fills in the info panel again from the current database.
     private void RefreshInfo()
     {
-        if (_info.Technology == null)
-            return;
-
-        if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
-        {
+        if (_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
+            _info.SetRequirements(id => _research.IsTechnologyUnlocked(Entity, id, database), _counters);
+        else
             _info.SetRequirements(_ => false, _counters);
-            return;
-        }
-
-        UpdateInfo(database);
-    }
-
-    private void UpdateInfo(TechnologyDatabaseComponent database)
-    {
-        if (_info.Technology == null)
-            return;
-
-        _info.SetRequirements(id => _research.IsTechnologyUnlocked(Entity, id, database), _counters);
     }
 
     private TechNodeState GetNodeState(
@@ -461,11 +405,8 @@ public sealed partial class ResearchTreeMenu : FancyWindow
         return GetCostState(tech);
     }
 
-    /// <summary>
-    /// What the points on the server say about a technology that can otherwise be researched: it is unavailable
-    /// when a kind of points it costs is locked, without points when there is too little of a kind, and available
-    /// when there is enough of every kind.
-    /// </summary>
+    // Unavailable when a kind of points the technology costs is locked, without points when there is
+    // too little of a kind, and available when there is enough of every kind.
     private TechNodeState GetCostState(TechnologyPrototype tech)
     {
         var enough = true;
@@ -500,10 +441,7 @@ public sealed partial class ResearchTreeMenu : FancyWindow
         return false;
     }
 
-    /// <summary>
-    /// Whether the technology database is not what the node states were last worked out from.
-    /// Runs every frame, so it must not allocate.
-    /// </summary>
+    // Runs every frame, so it must not allocate.
     private bool IsDatabaseChanged()
     {
         if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
@@ -518,43 +456,15 @@ public sealed partial class ResearchTreeMenu : FancyWindow
                || database.LockedPages.Count != _seenLockedCount;
     }
 
-    /// <summary>
-    /// Everything that belongs to one page of the tree.
-    /// </summary>
-    private sealed class PageView
+    // Content (the tree and its buttons) is hidden and LockedLabel shown while the server keeps the page locked.
+    private sealed record PageView(
+        LocId Name,
+        Button Button,
+        Control Panel,
+        Control Content,
+        Control LockedLabel,
+        TechTreeView Tree)
     {
-        public readonly LocId Name;
-        public readonly Button Button;
-        public readonly Control Panel;
-
-        /// <summary>
-        /// The tree itself, hidden while the page is locked.
-        /// </summary>
-        public readonly Control Content;
-
-        /// <summary>
-        /// The message shown instead of the tree while the page is locked.
-        /// </summary>
-        public readonly Control LockedLabel;
-
-        public readonly TechTreeView Tree;
-
         public bool Locked;
-
-        public PageView(
-            LocId name,
-            Button button,
-            Control panel,
-            Control content,
-            Control lockedLabel,
-            TechTreeView tree)
-        {
-            Name = name;
-            Button = button;
-            Panel = panel;
-            Content = content;
-            LockedLabel = lockedLabel;
-            Tree = tree;
-        }
     }
 }

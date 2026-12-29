@@ -12,35 +12,14 @@ namespace Content.Client.Silver.Research.UI;
 /// </summary>
 public sealed class TechTreeNode : Control
 {
-    /// <summary>
-    /// Space between the frame and the icon.
-    /// </summary>
-    private const float IconPadding = 8;
-
+    private const float IconPadding = 8; // between the frame and the icon
     private const float MarkSize = 18;
     private const float MarkInset = 3;
-
-    /// <summary>
-    /// The smallest side of the mark in pixels, so that it can still be told apart at small UI scales.
-    /// </summary>
-    private const float MarkMinPixels = 12;
-
-    /// <summary>
-    /// How far the selection ring is from the node: a gap and the ring itself.
-    /// </summary>
-    private const float SelectionMargin = 4;
-
-    /// <summary>
-    /// The bar that fills while the button is held lies along the top edge, inside the frame.
-    /// The mark of the state is in the bottom corner, so it is not covered.
-    /// </summary>
-    private const float HoldBarHeight = 5;
+    private const float MarkMinPixels = 12; // so that the mark can still be told apart at small UI scales
+    private const float SelectionMargin = 4; // the gap and the selection ring itself
+    private const float HoldBarHeight = 5; // the hold bar lies along the top edge, inside the frame
     private const float HoldBarInset = 4;
-
-    /// <summary>
-    /// How long the flash of a researched node lasts, in seconds, and how bright it starts.
-    /// </summary>
-    private const float FlashDuration = 0.6f;
+    private const float FlashDuration = 0.6f; // the flash of a node that has just been researched
     private const float FlashAlpha = 0.5f;
 
     public readonly TechnologyPrototype Technology;
@@ -53,16 +32,10 @@ public sealed class TechTreeNode : Control
     public TechNodeState State { get; private set; }
     public bool Selected { get; private set; }
 
-    /// <summary>
-    /// How much of <see cref="TechTreeLayout.HoldDuration"/> the button has been held, from 0 to 1.
-    /// The tree sets it, 0 means there is no bar.
-    /// </summary>
+    // How much of the hold has passed, from 0 to 1. At 0 there is no bar.
     public float HoldProgress { get; private set; }
 
-    /// <summary>
-    /// How big the tree is shown, 1 is 100%. The tree sets it together with the size of the node.
-    /// </summary>
-    public float Zoom = 1;
+    public float Zoom = 1; // set by the tree together with the size of the node
 
     private bool _stateKnown;
     private float _flash;
@@ -80,9 +53,8 @@ public sealed class TechTreeNode : Control
 
     public void SetState(TechNodeState state)
     {
-        // The flash is the answer of the server: a technology that could be researched is researched now.
-        // The first state of a node does not flash, and neither does a technology that could not be researched
-        // before, so a window that opens on a researched tree is calm.
+        // Flash only when an available technology becomes researched: that is the server's answer.
+        // A window that opens on an already researched tree stays calm.
         if (_stateKnown && State == TechNodeState.Available && state == TechNodeState.Researched)
             _flash = FlashDuration;
 
@@ -120,10 +92,10 @@ public sealed class TechTreeNode : Control
         {
             var margin = MathF.Round(SelectionMargin * scale);
             var ring = new UIBox2(box.Left - margin, box.Top - margin, box.Right + margin, box.Bottom + margin);
-            TechTreeStyle.SelectionBox(scale).Draw(handle, ring, scale);
+            TechTreeStyle.DrawSelection(handle, ring, scale);
         }
 
-        TechTreeStyle.NodeBox(State, scale).Draw(handle, box, scale);
+        TechTreeStyle.DrawNode(handle, State, box, scale);
 
         if (_icon is { } icon)
         {
@@ -178,6 +150,6 @@ public sealed class TechTreeNode : Control
             _disciplineColor);
 
         if (_flash > 0)
-            handle.DrawRect(box, TechTreeStyle.FlashColor.WithAlpha(FlashAlpha * _flash / FlashDuration));
+            handle.DrawRect(box, Color.White.WithAlpha(FlashAlpha * _flash / FlashDuration));
     }
 }

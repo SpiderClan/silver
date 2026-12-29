@@ -9,14 +9,10 @@ namespace Content.Client.Silver.Research.UI;
 /// </summary>
 public static class TechTreeLayout
 {
-    /// <summary>
-    /// Side of a node.
-    /// </summary>
+    // Side of a node.
     public const float NodeSize = 56;
 
-    /// <summary>
-    /// Distance between the left edges of two neighbouring columns.
-    /// </summary>
+    // Distance between the left edges of two neighbouring columns.
     public const float ColumnStep = 84;
 
     /// <summary>
@@ -25,43 +21,29 @@ public static class TechTreeLayout
     /// </summary>
     public const float RowStep = 112;
 
-    /// <summary>
-    /// Gap between two columns. Long arrows go up through it, past the nodes in their way.
-    /// </summary>
+    // Gap between two columns. Long arrows go up through it, past the nodes in their way.
     public const float ColumnGap = ColumnStep - NodeSize;
 
-    /// <summary>
-    /// Gap between two rows. Arrows turn in it.
-    /// </summary>
+    // Gap between two rows. Arrows turn in it.
     public const float RowGap = RowStep - NodeSize;
 
-    /// <summary>
-    /// Distance between the ends of the arrows that enter the same node.
-    /// </summary>
+    // Distance between the ends of the arrows that enter the same node.
     public const float PortSpacing = 16;
 
-    /// <summary>
-    /// Space around the outermost nodes that can still be panned over.
-    /// </summary>
+    // Space around the outermost nodes that can still be panned over.
     public const float ContentPadding = 40;
 
     public const float ArrowThickness = 2;
     public const float ArrowHeadLength = 10;
     public const float ArrowHeadHalfWidth = 5;
 
-    /// <summary>
-    /// How far the mouse has to move with the button down before a click turns into a drag.
-    /// </summary>
+    // How far the mouse has to move with the button down before a click turns into a drag.
     public const float DragThreshold = 4;
 
-    /// <summary>
-    /// How long the left button has to be held on a technology that can be researched, in seconds.
-    /// </summary>
+    // How long the left button has to be held on a technology that can be researched, in seconds.
     public const float HoldDuration = 1f;
 
-    /// <summary>
-    /// The sizes the tree can be shown at, from 25% to 200%. The wheel and the buttons go one step at a time.
-    /// </summary>
+    // The sizes the tree can be shown at, from 25% to 200%. The wheel and the buttons go one step at a time.
     public static readonly float[] ZoomSteps = { 0.25f, 0.33f, 0.5f, 0.67f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f };
 
     /// <summary>
@@ -69,9 +51,7 @@ public static class TechTreeLayout
     /// </summary>
     public const int DefaultZoomStep = 5;
 
-    /// <summary>
-    /// Nodes whose centers are this close in a row are joined with a straight arrow.
-    /// </summary>
+    // Nodes whose centers are this close in a row are joined with a straight arrow.
     private const float StraightTolerance = 1.5f;
 
     public static Vector2 NodePosition(Vector2i cell)
@@ -79,9 +59,7 @@ public static class TechTreeLayout
         return new Vector2(cell.X * ColumnStep, cell.Y * RowStep);
     }
 
-    /// <summary>
-    /// Bounds of everything that can be panned over, in the coordinates of the tree before panning.
-    /// </summary>
+    // Bounds of everything that can be panned over, in the coordinates of the tree before panning.
     public static UIBox2 ContentBounds(IEnumerable<Vector2i> cells)
     {
         var any = false;
@@ -111,9 +89,7 @@ public static class TechTreeLayout
             max.Y * RowStep + NodeSize + ContentPadding);
     }
 
-    /// <summary>
-    /// The pan that puts the middle of the content in the middle of the view.
-    /// </summary>
+    // The pan that puts the middle of the content in the middle of the view.
     public static Vector2 CenterOffset(UIBox2 content, Vector2 viewSize)
     {
         return new Vector2(
@@ -146,9 +122,7 @@ public static class TechTreeLayout
         return Math.Clamp(offset, view - (min + size), -min);
     }
 
-    /// <summary>
-    /// Picks how the arrow between two cells gets past the nodes that lie between their rows.
-    /// </summary>
+    // Picks how the arrow between two cells gets past the nodes that lie between their rows.
     public static ArrowRoute ChooseRoute(Vector2i from, Vector2i to, Func<Vector2i, bool> occupied)
     {
         bool Clear(int column)
@@ -245,18 +219,12 @@ public static class TechTreeLayout
 /// </summary>
 public enum ArrowRoute : byte
 {
-    /// <summary>
-    /// Sideways right after the source, then straight along the column of the target.
-    /// </summary>
+    // Sideways right after the source, then straight along the column of the target.
     TurnAtSource,
 
-    /// <summary>
-    /// Straight along the column of the source, sideways right before the target.
-    /// </summary>
+    // Straight along the column of the source, sideways right before the target.
     TurnAtTarget,
 
-    /// <summary>
-    /// Both columns have nodes in the way, so it goes through the gap next to the column of the target.
-    /// </summary>
+    // Both columns have nodes in the way, so it goes through the gap next to the column of the target.
     Channel,
 }

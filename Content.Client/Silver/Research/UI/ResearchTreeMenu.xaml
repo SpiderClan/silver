@@ -3,7 +3,6 @@
                       Title="{Loc 'research-console-menu-title'}"
                       MinSize="640 420"
                       SetSize="900 600">
-    <!-- ASSUMPTION: the standard window frame and button are fine under "no new textures". -->
     <BoxContainer Orientation="Vertical"
                   HorizontalExpand="True"
                   VerticalExpand="True">
@@ -42,8 +41,8 @@
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"/>
             </Control>
-            <!-- Info panel: the selected technology. The content is a TechInfoPanel added from code.
-                 ASSUMPTION: a fixed width, so that long text wraps instead of squeezing the tree. -->
+            <!-- Info panel: the selected technology, added from code.
+                 A fixed width, so that long text wraps instead of squeezing the tree. -->
             <PanelContainer Name="InfoPanel"
                             StyleClasses="PanelDeep"
                             Margin="10 0 0 0"

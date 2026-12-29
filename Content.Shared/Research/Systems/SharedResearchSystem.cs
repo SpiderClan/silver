@@ -23,7 +23,10 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, TechnologyDatabaseComponent component, MapInitEvent args)
     {
-        UpdateTechnologyCards(uid, component);
+        // Only servers roll research cards. A console shares the list of its server,
+        // so rolling it here would reshuffle the server's cards every time a console is built.
+        if (HasComp<ResearchServerComponent>(uid))
+            UpdateTechnologyCards(uid, component);
     }
 
     public void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)
@@ -64,8 +67,6 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
     public bool IsTechnologyAvailable(TechnologyDatabaseComponent component, TechnologyPrototype tech, Dictionary<string, int>? disciplineTiers = null)
     {
-        disciplineTiers ??= GetDisciplineTiers(component);
-
         if (tech.Hidden)
             return false;
 
@@ -75,7 +76,9 @@ public abstract partial class SharedResearchSystem : EntitySystem
         if (!component.SupportedDisciplines.Contains(tech.Discipline))
             return false;
 
-        if (tech.Tier > disciplineTiers[tech.Discipline])
+        // Tiers 0 and 1 are always open, so the tier of the discipline is only worked out for higher ones.
+        if (tech.Tier > 1 &&
+            tech.Tier > (disciplineTiers?[tech.Discipline] ?? GetHighestDisciplineTier(component, tech.Discipline)))
             return false;
 
         if (component.UnlockedTechnologies.Contains(tech.ID))
@@ -113,7 +116,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
         var tiers = new Dictionary<string, int>();
         foreach (var discipline in component.SupportedDisciplines)
         {
-            tiers.Add(discipline, GetHighestDisciplineTier(component, discipline));
+            tiers[discipline] = GetHighestDisciplineTier(component, discipline);
         }
 
         return tiers;
@@ -126,34 +129,34 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
     public int GetHighestDisciplineTier(TechnologyDatabaseComponent component, TechDisciplinePrototype techDiscipline)
     {
-        var allTech = ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
-            .Where(p => p.Discipline == techDiscipline.ID && !p.Hidden).ToList();
-        var allUnlocked = new List<TechnologyPrototype>();
-        foreach (var recipe in component.UnlockedTechnologies)
-        {
-            var proto = ProtoMan.Index<TechnologyPrototype>(recipe);
-            if (proto.Discipline != techDiscipline.ID)
-                continue;
-            allUnlocked.Add(proto);
-        }
-
-        var highestTier = techDiscipline.TierPrerequisites.Keys.Max();
         var tier = 2; //tier 1 is always given
 
         // todo this might break if you have hidden technologies. i'm not sure
 
-        while (tier <= highestTier)
+        // TryGetValue: a discipline may list no tiers at all, or skip one.
+        while (techDiscipline.TierPrerequisites.TryGetValue(tier, out var required))
         {
             // we need to get the tech for the tier 1 below because that's
             // what the percentage in TierPrerequisites is referring to.
-            var unlockedTierTech = allUnlocked.Where(p => p.Tier == tier - 1).ToList();
-            var allTierTech = allTech.Where(p => p.Discipline == techDiscipline.ID && p.Tier == tier - 1).ToList();
+            var total = 0;
+            foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
+            {
+                if (tech.Tier == tier - 1 && !tech.Hidden && tech.Discipline == techDiscipline.ID)
+                    total++;
+            }
 
-            if (allTierTech.Count == 0)
+            if (total == 0)
                 break;
 
-            var percent = (float) unlockedTierTech.Count / allTierTech.Count;
-            if (percent < techDiscipline.TierPrerequisites[tier])
+            var unlocked = 0;
+            foreach (var id in component.UnlockedTechnologies)
+            {
+                // TryIndex: a saved map may still list a technology that no longer exists.
+                if (ProtoMan.TryIndex(id, out var tech) && tech.Tier == tier - 1 && tech.Discipline == techDiscipline.ID)
+                    unlocked++;
+            }
+
+            if ((float) unlocked / total < required)
                 break;
 
             if (tier >= techDiscipline.LockoutTier &&
@@ -257,7 +260,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
     /// </summary>
     public bool TryRemoveTechnology(Entity<TechnologyDatabaseComponent> entity, ProtoId<TechnologyPrototype> tech)
     {
-        return TryRemoveTechnology(entity, ProtoMan.Index(tech));
+        return ProtoMan.TryIndex(tech, out var prototype) && TryRemoveTechnology(entity, prototype);
     }
 
     /// <summary>
@@ -277,9 +280,8 @@ public abstract partial class SharedResearchSystem : EntitySystem
             var hasTechElsewhere = false;
             foreach (var unlockedTech in entity.Comp.UnlockedTechnologies)
             {
-                var unlockedTechProto = ProtoMan.Index<TechnologyPrototype>(unlockedTech);
-
-                if (!unlockedTechProto.RecipeUnlocks.Contains(recipe))
+                if (!ProtoMan.TryIndex(unlockedTech, out var unlockedTechProto) ||
+                    !unlockedTechProto.RecipeUnlocks.Contains(recipe))
                     continue;
                 hasTechElsewhere = true;
                 break;

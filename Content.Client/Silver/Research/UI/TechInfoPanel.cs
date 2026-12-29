@@ -12,11 +12,8 @@ namespace Content.Client.Silver.Research.UI;
 
 /// <summary>
 /// The panel on the right of the research tree: what the selected technology is, what it needs and what it unlocks.
-/// Without a selected technology it shows a hint instead.
-/// It is kept short: the sections that have nothing in them are not shown.
-/// What does not change while a technology stays selected (name, description, unlocks) is built once in
-/// <see cref="SetTechnology"/>. What changes with the points and the database (requirements)
-/// is rebuilt by <see cref="SetRequirements"/>. The panel only shows things, it sends nothing to the server.
+/// <see cref="SetTechnology"/> builds what stays while a technology is selected,
+/// <see cref="SetRequirements"/> fills in what changes with the points and the database.
 /// </summary>
 public sealed class TechInfoPanel : Control
 {
@@ -38,9 +35,7 @@ public sealed class TechInfoPanel : Control
     private readonly RichTextLabel _unlocksHeading;
     private readonly BoxContainer _unlocks;
 
-    /// <summary>
-    /// The technology the panel shows, or null while nothing is selected.
-    /// </summary>
+    // Null while nothing is selected.
     public TechnologyPrototype? Technology { get; private set; }
 
     public TechInfoPanel(IPrototypeManager prototype, IEntityManager entity, SpriteSystem sprite, LatheSystem lathe)
@@ -121,10 +116,7 @@ public sealed class TechInfoPanel : Control
     /// Fills in the requirements.
     /// </summary>
     /// <param name="isUnlocked">Whether a technology is researched in the technology database of the console.</param>
-    /// <param name="counters">
-    /// The counters of the console, one for every kind of points that is not locked. The cost of the technology
-    /// is shown for each of them, with the name and the color of that kind of points.
-    /// </param>
+    /// <param name="counters">The counters of the console, one for every kind of points that is not locked.</param>
     public void SetRequirements(
         Func<string, bool> isUnlocked,
         IReadOnlyList<ResearchConsoleCounter> counters)
@@ -132,7 +124,8 @@ public sealed class TechInfoPanel : Control
         if (Technology is not { } technology)
             return;
 
-        _requirements.RemoveAllChildren();
+        // This runs every time the points change, so the labels are reused.
+        var rows = 0;
 
         foreach (var prerequisite in technology.TechnologyPrerequisites)
         {
@@ -142,31 +135,42 @@ public sealed class TechInfoPanel : Control
                 : id;
             var done = isUnlocked(id);
 
-            AddRow(_requirements, Markup(Loc.GetString("research-tree-info-prerequisite",
+            SetRow(rows++, Loc.GetString("research-tree-info-prerequisite",
                 ("name", FormattedMessage.EscapeText(name)),
                 ("status", Loc.GetString(done
                     ? "research-tree-info-prerequisite-done"
                     : "research-tree-info-prerequisite-missing")),
-                ("color", done ? TechTreeStyle.DoneTextColor : TechTreeStyle.MissingTextColor))));
+                ("color", done ? TechTreeStyle.DoneTextColor : TechTreeStyle.MissingTextColor)));
         }
 
-        // One line for every kind of points the technology costs. A kind it costs nothing in has nothing to show,
-        // and neither has a locked kind, which is not in the list of counters.
-        // The color is the one of the kind of points, so it looks the same here as in the top bar.
+        // One line for every kind of points the technology costs, in the color the top bar uses for it.
         foreach (var counter in counters)
         {
             var need = technology.GetCost(counter.Id);
             if (need <= 0)
                 continue;
 
-            AddRow(_requirements, Markup(Loc.GetString("research-tree-info-cost",
+            SetRow(rows++, Loc.GetString("research-tree-info-cost",
                 ("name", FormattedMessage.EscapeText(Loc.GetString(counter.Name))),
                 ("have", counter.Value),
                 ("need", need),
-                ("color", counter.Color))));
+                ("color", counter.Color)));
         }
 
-        _requirementsHeading.Visible = _requirements.ChildCount > 0;
+        while (_requirements.ChildCount > rows)
+        {
+            _requirements.RemoveChild(_requirements.GetChild(rows));
+        }
+
+        _requirementsHeading.Visible = rows > 0;
+    }
+
+    private void SetRow(int index, string markup)
+    {
+        if (index == _requirements.ChildCount)
+            _requirements.AddChild(new RichTextLabel());
+
+        ((RichTextLabel) _requirements.GetChild(index)).SetMessage(Markup(markup));
     }
 
     private void BuildUnlocks(TechnologyPrototype technology)
@@ -195,9 +199,7 @@ public sealed class TechInfoPanel : Control
         _unlocksHeading.Visible = _unlocks.ChildCount > 0;
     }
 
-    /// <summary>
-    /// The icon of a recipe, chosen the same way as in the window of the lathe.
-    /// </summary>
+    // The icon of a recipe, chosen the same way as in the window of the lathe.
     private Control CreateRecipeIcon(LatheRecipePrototype recipe)
     {
         var size = new Vector2(IconSize, IconSize);
@@ -238,13 +240,6 @@ public sealed class TechInfoPanel : Control
         return label;
     }
 
-    private static void AddRow(BoxContainer parent, FormattedMessage message)
-    {
-        var label = new RichTextLabel();
-        label.SetMessage(message);
-        parent.AddChild(label);
-    }
-
     private static string Bold(string text)
     {
         return $"[bold]{FormattedMessage.EscapeText(text)}[/bold]";
@@ -257,9 +252,7 @@ public sealed class TechInfoPanel : Control
         return message;
     }
 
-    /// <summary>
-    /// Text that is shown as it is, so brackets in a name or a description are not taken for tags.
-    /// </summary>
+    // Shown as it is, so brackets in a name or a description are not taken for tags.
     private static FormattedMessage PlainText(string text)
     {
         var message = new FormattedMessage();

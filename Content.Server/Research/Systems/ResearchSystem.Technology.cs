@@ -179,6 +179,10 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref component))
             return;
 
+        // Adding it twice would duplicate the entry and raise the generic unlock events again.
+        if (component.UnlockedTechnologies.Contains(technology.ID))
+            return;
+
         //todo this needs to support some other stuff, too
         foreach (var generic in technology.GenericUnlocks)
         {
