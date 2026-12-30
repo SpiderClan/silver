@@ -4,6 +4,14 @@
   name: health analyzer
   description: A hand-held body scanner capable of distinguishing vital signs of the subject.
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: HandheldCrewMonitor
+      chance: 70
+    - recipe: DefibrillatorCompact
+      chance: 25
+    - chance: 5 # nothing
   - type: Sprite
     sprite: Objects/Specific/Medical/healthanalyzer.rsi
     layers:

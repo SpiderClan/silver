@@ -9,6 +9,10 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 11,4
+  technologyPrerequisites:
+  - PowerGeneration
   recipeUnlocks:
   - MiningDrill
   - MineralScannerEmpty
@@ -25,6 +29,10 @@
   discipline: Industrial
   tier: 1
   cost: 5000
+  page: Technologies
+  position: 14,4
+  technologyPrerequisites:
+  - PowerGeneration
   recipeUnlocks:
   - RadarConsoleCircuitboard
   - HandHeldMassScanner
@@ -38,6 +46,10 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 13,2
+  technologyPrerequisites:
+  - IndustrialEngineering
   recipeUnlocks:
   - PowerCellHigh
   - TurboItemRechargerCircuitboard
@@ -52,6 +64,10 @@
   discipline: Industrial
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 15,4
+  technologyPrerequisites:
+  - PowerGeneration
   recipeUnlocks:
   - FlatpackerMachineCircuitboard
 
@@ -64,6 +80,10 @@
   discipline: Industrial
   tier: 1
   cost: 10000
+  page: Technologies
+  position: 13,4
+  technologyPrerequisites:
+  - PowerGeneration
   recipeUnlocks:
   - AutolatheHyperConvectionMachineCircuitboard
   - ProtolatheHyperConvectionMachineCircuitboard
@@ -79,6 +99,8 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 11,5
   recipeUnlocks:
   - PortableGeneratorPacmanMachineCircuitboard
   - PortableGeneratorSuperPacmanMachineCircuitboard
@@ -96,6 +118,10 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 12,4
+  technologyPrerequisites:
+  - PowerGeneration
   recipeUnlocks:
   - ThermomachineFreezerMachineCircuitBoard
   - GasRecyclerMachineCircuitboard
@@ -109,6 +135,11 @@
   discipline: Industrial
   tier: 1
   cost: 7500
+  page: Technologies
+  position: 10,3
+  technologyPrerequisites:
+  - SalvageEquipment
+  - BasicRobotics
   recipeUnlocks:
   - RipleyHarness
   - RipleyLArm
@@ -128,8 +159,13 @@
     sprite: Structures/Shuttles/gyroscope.rsi
     state: base
   discipline: Industrial
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 14,3
+  technologyPrerequisites:
+  - SpaceScanning
+  - IndustrialEngineering
   recipeUnlocks:
   - ShuttleConsoleCircuitboard
   - ThrusterMachineCircuitboard
@@ -143,14 +179,17 @@
     sprite: Objects/Devices/Holoprojectors/atmos.rsi
     state: icon
   discipline: Industrial
-  tier: 2
+  tier: 1
   cost: 7500
+  page: Technologies
+  position: 12,2
+  technologyPrerequisites:
+  - AtmosphericTech
+  - AdvancedCleaning
   recipeUnlocks:
   - HellfireFreezerMachineCircuitBoard
   - PortableScrubberMachineCircuitBoard
   - HolofanProjector
-  technologyPrerequisites:
-  - AtmosphericTech
 
 - type: technology
   id: AdvancedToolsTechnology
@@ -159,8 +198,13 @@
     sprite: Objects/Tools/welder_experimental.rsi
     state: icon
   discipline: Industrial
-  tier: 2
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 9,3
+  technologyPrerequisites:
+  - BasicXenoArcheology
+  - AnomalyCoreHarnessing
   recipeUnlocks:
     - WelderExperimental
     - PowerDrill
@@ -176,8 +220,12 @@
     sprite: Objects/Tools/handdrilldiamond.rsi
     state: handdrill
   discipline: Industrial
-  tier: 2
+  tier: 1
   cost: 12500
+  page: Technologies
+  position: 11,2
+  technologyPrerequisites:
+  - SalvageEquipment
   recipeUnlocks:
     - OreBagOfHolding
     - MiningDrillDiamond
@@ -194,8 +242,14 @@
     sprite: Clothing/Back/Backpacks/holding.rsi
     state: holding
   discipline: Industrial
-  tier: 3
+  tier: 1
   cost: 15000
+  page: Technologies
+  position: 11,0
+  technologyPrerequisites:
+  - MassExcavation
+  - BluespaceTimeManipulation
+  - OptimizedMicrogalvanism
   recipeUnlocks:
   - ClothingBackpackHolding
   - ClothingBackpackSatchelHolding
@@ -208,10 +262,13 @@
     sprite: Objects/Power/power_cells.rsi
     state: microreactor
   discipline: Industrial
-  tier: 3
+  tier: 1
   cost: 10000
+  page: Technologies
+  position: 13,1
+  technologyPrerequisites:
+  - AdvancedPowercells
+  - AdvancedToolsTechnology
   recipeUnlocks:
   - PowerCellMicroreactor
   - PowerCellHyper
-  technologyPrerequisites:
-  - AdvancedPowercells

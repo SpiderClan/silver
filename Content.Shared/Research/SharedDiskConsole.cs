@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Research;
@@ -15,8 +16,14 @@ public sealed class DiskConsoleBoundUserInterfaceState : BoundUserInterfaceState
     public int PointCost;
     public int ServerPoints;
 
-    public DiskConsoleBoundUserInterfaceState(int serverPoints, int pointCost, bool canPrint)
+    /// <summary>
+    /// Localization key of the name of the kind of research points the disks are paid with.
+    /// </summary>
+    public LocId PointName;
+
+    public DiskConsoleBoundUserInterfaceState(int serverPoints, int pointCost, bool canPrint, LocId pointName)
     {
+        PointName = pointName;
         CanPrint = canPrint;
         PointCost = pointCost;
         ServerPoints = serverPoints;

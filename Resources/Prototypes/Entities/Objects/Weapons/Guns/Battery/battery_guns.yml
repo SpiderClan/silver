@@ -337,6 +337,19 @@
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseLaserRifle, BaseGunWieldable, BaseSecurityContraband] # Corvax-Contraband
   id: WeaponLaserCarbine
   description: Favoured by Nanotrasen Security for being cheap and easy to use.
+  components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: WeaponPulsePistol
+      chance: 5
+    - recipe: WeaponPulseCarbine
+      chance: 2
+    - recipe: WeaponPulseRifle
+      chance: 2
+    - recipe: WeaponAdvancedLaser
+      chance: 15
+    - chance: 76 # nothing
 
 - type: entity
   name: practice laser carbine
@@ -357,6 +370,14 @@
   id: WeaponPulsePistol
   description: A state-of-the-art energy pistol favoured as a sidearm by elite Nanotrasen operatives.
   components:
+  - type: ReverseEngenereable
+    difficulty: 5
+    recipes:
+    - recipe: WeaponPulseCarbine
+      chance: 40
+    - recipe: WeaponPulseRifle
+      chance: 20
+    - chance: 40 # nothing
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
     layers:
@@ -807,6 +828,14 @@
   id: WeaponAdvancedLaser
   description: An experimental high-energy laser pistol with a self-charging nuclear battery.
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: WeaponAntiqueLaser
+      chance: 30
+    - recipe: WeaponPulsePistol
+      chance: 10
+    - chance: 60 # nothing
   - type: Item
     size: Normal
     shape:
@@ -1147,6 +1176,8 @@
   id: WeaponLaserGunXenoborg
   name: xenoborg laser gun
   components:
+  - type: ReverseEngenereable
+    recipes: [] # not a source
   - type: BatteryAmmoProvider
     proto: XenoborgLaser
   - type: Sprite
@@ -1189,6 +1220,8 @@
   name: xenoborg burst fire laser
   description: An alien weapon, channelling a burst-fire laser through a prism, causing targets to burst into fire.
   components:
+  - type: ReverseEngenereable
+    recipes: [] # not a source
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/xenoborg_burstfire.rsi
     layers:

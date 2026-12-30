@@ -7,7 +7,7 @@ tech-disk-examine-desc-unknown = [color=lightGray]Диск для РНД сер�
 tech-disk-name-format = { $baseName } ({ $technology })
 
 tech-disk-ui-name = Терминал технологических дисков
-tech-disk-ui-total-label = На выбранном сервере имеется { $amount } очков
-tech-disk-ui-cost-label = Печать каждого диска стоит { $amount } очков
+tech-disk-ui-total-label = На выбранном сервере имеется { $amount } ({ $name })
+tech-disk-ui-cost-label = Печать каждого диска стоит { $amount } ({ $name })
 tech-disk-ui-print-button = Напечатать диск
 tech-disk-verb-print-disk = Напечатать диск

@@ -5,6 +5,14 @@
   abstract: true
   description: A small bottle.
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: BluespaceBeaker
+      chance: 40
+    - recipe: CryostasisBeaker
+      chance: 40
+    - chance: 20 # nothing
   - type: Tag
     tags:
     - Bottle

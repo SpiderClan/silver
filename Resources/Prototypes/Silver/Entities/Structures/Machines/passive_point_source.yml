@@ -1,0 +1,23 @@
+- type: entity
+  parent: [ ConstructibleMachine, BaseResearchAndDevelopmentPointSource ]
+  id: SilverPassivePointSource
+  name: passive research generator
+  description: Slowly produces research points while powered. Built around what an anomaly core can teach.
+  components:
+  - type: ResearchPointSource
+    pointspersecond: 5
+    active: true
+  - type: Machine
+    board: SilverPassivePointSourceCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SilverPassivePointSourceCircuitboard
+  name: passive research generator machine board
+  components:
+  - type: MachineBoard
+    prototype: SilverPassivePointSource
+    stackRequirements:
+      Steel: 5
+      Glass: 2
+      Cable: 3

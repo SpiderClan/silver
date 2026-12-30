@@ -4,6 +4,14 @@
   name: quantum spin inverter
   description: An experimental device that is able to swap the locations of two entities by switching their particles' spin values. Must be linked to another device to function.
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: HandTeleporter
+      chance: 70
+    - recipe: DeviceDesynchronizer
+      chance: 20
+    - chance: 10 # nothing
   - type: Sprite
     sprite: Objects/Devices/swapper.rsi
     layers:

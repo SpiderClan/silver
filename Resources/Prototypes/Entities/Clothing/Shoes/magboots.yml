@@ -42,6 +42,19 @@
 - type: entity
   parent: [BaseCorvaxContraband431DepartmentsEngineering, ClothingShoesBootsMagBase] # Corvax-Contraband
   id: ClothingShoesBootsMag
+  components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: ClothingShoesBootsSpeed
+      chance: 40
+    - recipe: ClothingShoesBootsMagAdv
+      chance: 5
+    - recipe: ClothingShoesBootsMoon
+      chance: 20
+    - recipe: ClothingShoesBootsJump
+      chance: 30
+    - chance: 5 # nothing
 
 - type: entity
   parent: [ClothingShoesBootsMagBase, BaseGrandTheftContraband]
@@ -71,6 +84,18 @@
   parent: [BaseCorvaxContraband431DepartmentsScience, ClothingShoesBootsMagBase] # Corvax-Contraband
   id: ClothingShoesBootsMagSci
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: ClothingShoesBootsSpeed
+      chance: 40
+    - recipe: ClothingShoesBootsMagAdv
+      chance: 5
+    - recipe: ClothingShoesBootsMoon
+      chance: 20
+    - recipe: ClothingShoesBootsJump
+      chance: 30
+    - chance: 5 # nothing
   - type: Sprite
     sprite: Clothing/Shoes/Boots/magboots-science.rsi
   - type: Clothing

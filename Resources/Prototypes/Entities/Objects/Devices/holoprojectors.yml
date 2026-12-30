@@ -4,6 +4,18 @@
   name: holographic sign projector
   description: A handy-dandy holographic projector that displays a janitorial sign.
   components:
+  - type: ReverseEngenereable
+    difficulty: 4
+    recipes:
+    - recipe: HoloprojectorXenoField
+      chance: 10
+    - recipe: ChameleonProjector
+      chance: 8
+    - recipe: HoloprojectorField
+      chance: 8
+    - recipe: HoloprojectorSecurity
+      chance: 8
+    - chance: 66 # nothing
   - type: Item
     storedRotation: -90
   - type: HolosignProjector
@@ -42,6 +54,8 @@
   name: holosign projector
   description: A modified holographic sign projector for use in custodial cyborgs. Automatically self-charges.
   components:
+  - type: ReverseEngenereable
+    recipes: [] # not a source
   - type: HolosignProjector
     chargeUse: 240
   - type: ItemSlots
@@ -59,6 +73,8 @@
   description: A holopeel projector that creates a slippery, hard light banana peel. It recharges, so that the fun never ends!
   suffix: borg
   components:
+  - type: ReverseEngenereable
+    recipes: [] # not a source
   - type: HolosignProjector
     signProto: HoloPeel
     chargeUse: 240
@@ -112,6 +128,8 @@
   name: integrated holofan
   description: Stops idiots from causing more crew harm during atmospheric emergencies. Installed directly into an engineering cyborg, it recharges over time.
   components:
+  - type: ReverseEngenereable
+    recipes: [] # not a source
   - type: ItemSlots
     slots:
       cell_slot:

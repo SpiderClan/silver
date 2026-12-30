@@ -292,6 +292,15 @@
   name: teleporter machine board
   description: A machine printed circuit board for a bluespace teleporter.
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: HandTeleporter
+      chance: 30
+    - recipe: DeviceDesynchronizer
+      chance: 20
+    - recipe: DeviceQuantumSpinInverter
+      chance: 50
   - type: Sprite
     state: science
   - type: MachineBoard

@@ -4,6 +4,12 @@
   id: Wirecutter
   description: This kills the wire.
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: JawsOfLife
+      chance: 30
+    - chance: 70 # nothing
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/wirecutter_drop.ogg
@@ -51,6 +57,12 @@
   id: Screwdriver
   description: Industrial grade torque in a small screwdriving package.
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: PowerDrill
+      chance: 30
+    - chance: 70 # nothing
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/screwdriver_drop.ogg
@@ -95,6 +107,12 @@
   id: Wrench
   description: 'A common tool for assembly and disassembly. Remember: lefty latchy, righty removey.'
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: PowerDrill
+      chance: 30
+    - chance: 70 # nothing
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/wrench_drop.ogg
@@ -309,6 +327,12 @@
   name: RCD
   description: The rapid construction device can be used to quickly place and remove various station structures and fixtures. Requires compressed matter to function.
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: RCDExperimental
+      chance: 50
+    - chance: 50 # nothing
   # Corvax-Contraband-start
   - type: Contraband
     severity: Corvax432

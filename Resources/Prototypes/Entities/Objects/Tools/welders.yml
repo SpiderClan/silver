@@ -105,6 +105,12 @@
   name: welding tool
   description: "Melts anything as long as it's fueled, don't forget your eye protection!"
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: WelderExperimental
+      chance: 30
+    - chance: 70 # nothing
   - type: Sprite
     sprite: Objects/Tools/welder.rsi
 
@@ -126,6 +132,12 @@
   id: WelderIndustrial
   description: "An industrial welder with over double the fuel capacity."
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: WelderExperimental
+      chance: 30
+    - chance: 70 # nothing
   - type: Sprite
     sprite: Objects/Tools/welder_industrial.rsi
   - type: Item
@@ -197,6 +209,12 @@
   id: WelderMini
   description: "A miniature welder used during emergencies."
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: WelderExperimental
+      chance: 30
+    - chance: 70 # nothing
   - type: Sprite
     sprite: Objects/Tools/welder_mini.rsi
   - type: Item

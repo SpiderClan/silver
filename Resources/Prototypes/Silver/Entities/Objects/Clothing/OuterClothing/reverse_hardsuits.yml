@@ -1,0 +1,66 @@
+# Hardsuits rebuilt by reverse engineering. Stats come from the parent.
+
+- type: entity
+  parent: ClothingOuterHardsuitSyndie
+  id: ClothingOuterHardsuitReverseRS01
+  name: RS-01 hardsuit
+  description: Reverse Syndicate - 01. A hardsuit rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rs01.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rs01.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitReverseRS01
+
+- type: entity
+  parent: ClothingOuterHardsuitSyndieMedic
+  id: ClothingOuterHardsuitReverseRS03
+  name: RS-03 hardsuit
+  description: Reverse Syndicate - 03. A hardsuit rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rs03.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rs03.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitReverseRS03
+
+- type: entity
+  parent: ClothingOuterHardsuitSyndieCommander
+  id: ClothingOuterHardsuitReverseRS07
+  name: RS-07 hardsuit
+  description: Reverse Syndicate - 07. A hardsuit rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rs07.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rs07.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitReverseRS07
+
+- type: entity
+  parent: ClothingOuterHardsuitSyndieElite
+  id: ClothingOuterHardsuitReverseRUS04
+  name: RUS-04 hardsuit
+  description: Reverse Utility Syndicate - 04. A hardsuit rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rus04.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rus04.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitReverseRUS04
+
+- type: entity
+  parent: ClothingOuterHardsuitJuggernaut
+  id: ClothingOuterHardsuitReverseRC02
+  name: RC-02 hardsuit
+  description: Reverse Cybersun - 02. A hardsuit rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rc02.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/OuterClothing/ReverseHardsuits/rc02.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitReverseRC02

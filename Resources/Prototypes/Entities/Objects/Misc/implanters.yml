@@ -202,6 +202,12 @@
   name: storage implanter
   parent: BaseImplantOnlyImplanterSyndi
   components:
+  - type: ReverseEngenereable
+    difficulty: 5
+    recipes:
+    - recipe: StorageImplanter
+      chance: 20
+    - chance: 80 # nothing
   - type: Implanter
     implant: StorageImplant
 

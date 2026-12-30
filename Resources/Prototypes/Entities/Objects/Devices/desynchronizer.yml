@@ -4,6 +4,14 @@
   name: desynchronizer
   description: An experimental device that can temporarily desynchronize the user from spacetime, effectively making them disappear while it's active.
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: HandTeleporter
+      chance: 30
+    - recipe: DeviceQuantumSpinInverter
+      chance: 60
+    - chance: 10 # nothing
   - type: Sprite
     sprite: Objects/Devices/desynchronizer.rsi
     state: icon
