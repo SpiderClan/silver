@@ -103,6 +103,13 @@
   name: H.A.R.M.P.A.C.K.
   description: Now you can reload, punch, and eat a snack - simultaneously.
   components:
+  - type: ReverseEngenereable
+    difficulty: 5
+    recipes:
+    - recipe: ClothingNeckZakhvat
+      chance: 70
+    - recipe: ClothingBackpackSatchelHolding
+      chance: 30
   - type: Sprite
     sprite: Clothing/Back/Specific/harmpack.rsi
     state: icon

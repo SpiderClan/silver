@@ -4,6 +4,14 @@
   name: satchel
   description: A trendy looking satchel.
   components:
+  - type: ReverseEngenereable
+    difficulty: 2
+    recipes:
+    - recipe: ClothingBackpackSatchelHolding
+      chance: 30
+    - recipe: ClothingBackpackHarmpack
+      chance: 50
+    - chance: 20 # nothing
   - type: Sprite
     sprite: Clothing/Back/Satchels/satchel.rsi
   - type: Storage

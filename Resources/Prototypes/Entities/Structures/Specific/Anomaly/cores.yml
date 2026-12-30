@@ -5,6 +5,12 @@
   name: anomaly core
   description: The core of a destroyed incomprehensible object.
   components:
+  - type: ReverseEngenereable
+    difficulty: 4
+    recipes:
+    - recipe: SilverPassivePointSourceCircuitboard
+      chance: 30
+    - chance: 70 # nothing
   - type: Sprite
     sprite: Structures/Specific/Anomalies/Cores/gravity_core.rsi
     noRot: true

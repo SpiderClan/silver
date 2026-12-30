@@ -91,6 +91,12 @@
   name: jetpack
   suffix: Empty
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: JetpackVoid
+      chance: 7
+    - chance: 93 # nothing
   - type: Sprite
     sprite: Objects/Tanks/Jetpacks/blue.rsi
   - type: Clothing
@@ -122,6 +128,12 @@
   name: jetpack
   suffix: Empty
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: JetpackVoid
+      chance: 7
+    - chance: 93 # nothing
   - type: Item
     sprite: Objects/Tanks/Jetpacks/black.rsi
   - type: Sprite
@@ -157,6 +169,12 @@
   name: captain's jetpack
   suffix: Empty
   components:
+  - type: ReverseEngenereable
+    difficulty: 3
+    recipes:
+    - recipe: JetpackVoid
+      chance: 7
+    - chance: 93 # nothing
   - type: Sprite
     sprite: Objects/Tanks/Jetpacks/captain.rsi
   - type: Clothing
@@ -199,6 +217,12 @@
   description: It's a jetpack. It can hold 1.5 L of gas.
   suffix: Empty
   components:
+    - type: ReverseEngenereable
+      difficulty: 3
+      recipes:
+      - recipe: JetpackVoid
+        chance: 7
+      - chance: 93 # nothing
     - type: Item
       sprite: Objects/Tanks/Jetpacks/mini.rsi
     - type: Sprite
@@ -306,6 +330,8 @@
   name: xenoborg jetpack
   suffix: Infinite
   components:
+  - type: ReverseEngenereable
+    recipes: [] # not a source
   - type: GasTank
     releasePressure: 21.3
     air:

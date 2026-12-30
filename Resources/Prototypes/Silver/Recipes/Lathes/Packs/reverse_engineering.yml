@@ -1,0 +1,41 @@
+- type: latheRecipePack
+  id: SilverReverseProtolathe
+  recipes:
+  - HandheldCrewMonitor
+  - DefibrillatorCompact
+  - ClothingShoesBootsMagAdv
+  - ClothingNeckZakhvat
+  - HandTeleporter
+  - PowerCellAntiqueProto
+  - RCDExperimental
+  - JetpackVoid
+  - HoloprojectorXenoField
+  - ChameleonProjector
+
+- type: latheRecipePack
+  id: SilverReverseSecurity
+  recipes:
+  - WeaponAntiqueLaser
+  - WeaponPulsePistol
+  - WeaponPulseCarbine
+  - WeaponPulseRifle
+  - WeaponRifleLecter
+  - WeaponRifleLecterXL8
+  - WeaponRifleAk
+  - WeaponRifleEstoc
+  - WeaponSubMachineGunC20r
+  - WeaponSubMachineGunWt550
+  - WeaponSubMachineGunDrozd
+  - WeaponLightMachineGunL6
+  - StorageImplanter
+  - EncryptionKeySyndie
+  - ClothingOuterHardsuitReverseRS01
+  - ClothingOuterHardsuitReverseRS03
+  - ClothingOuterHardsuitReverseRS07
+  - ClothingOuterHardsuitReverseRUS04
+  - ClothingOuterHardsuitReverseRC02
+
+- type: latheRecipePack
+  id: SilverReverseBoards
+  recipes:
+  - SilverPassivePointSourceCircuitboard

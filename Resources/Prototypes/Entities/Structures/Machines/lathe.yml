@@ -200,6 +200,7 @@
     - ChemistryStatic
     - SurgeryStatic
     dynamicPacks:
+    - SilverReverseProtolathe
     - AdvancedTools
     - ScienceEquipment
     - ScienceExplosives
@@ -261,6 +262,7 @@
     - MedicalBoardsStatic
     - EngineeringBoardsStatic
     dynamicPacks:
+    - SilverReverseBoards
     - EngineeringBoards
     - CargoBoards
     - MedicalBoards
@@ -397,6 +399,7 @@
     - SecurityAmmoStatic
     - SecurityWeaponsStatic
     dynamicPacks:
+    - SilverReverseSecurity
     - SalvageSecurityBoards
     - SalvageSecurityWeapons
     - SecurityEquipment

@@ -249,6 +249,13 @@
   description: A rechargeable standardized microreactor cell. Has lower capacity but slowly recharges by itself.
   suffix: Full
   components:
+  - type: ReverseEngenereable
+    difficulty: 4
+    recipes:
+    - recipe: PowerCellMicroreactor
+      chance: 95
+    - recipe: PowerCellAntiqueProto
+      chance: 5
   - type: Sprite
     layers:
     - map: [ "enum.PowerCellVisualLayers.Base" ]
@@ -289,6 +296,14 @@
   id: PowerCellAntiqueProto
   parent: BasePowerCell
   components:
+    - type: ReverseEngenereable
+      difficulty: 5
+      recipes:
+      - recipe: PowerCellAntiqueProto
+        chance: 20
+      - recipe: PowerCellMicroreactor
+        chance: 15
+      - chance: 65 # nothing
     - type: Sprite
       layers:
       - map: [ "enum.PowerCellVisualLayers.Base" ]

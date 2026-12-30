@@ -1,0 +1,290 @@
+# Recipes obtained by reverse engineering.
+
+- type: latheRecipe
+  id: HandheldCrewMonitor
+  result: HandheldCrewMonitor
+  completetime: 8
+  materials:
+    Steel: 500
+    Glass: 800
+    Gold: 200
+
+- type: latheRecipe
+  id: DefibrillatorCompact
+  result: DefibrillatorCompact
+  completetime: 10
+  materials:
+    Steel: 800
+    Plastic: 500
+    Silver: 300
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagAdv
+  result: ClothingShoesBootsMagAdv
+  completetime: 15
+  materials:
+    Steel: 2500
+    Plasma: 1000
+    Gold: 500
+
+- type: latheRecipe
+  id: ClothingNeckZakhvat
+  result: ClothingNeckZakhvat
+  completetime: 20
+  materials:
+    Steel: 2500
+    Plastic: 1500
+    Plasma: 1000
+    Gold: 800
+
+- type: latheRecipe
+  id: HandTeleporter
+  result: HandTeleporter
+  completetime: 30
+  materials:
+    Steel: 2000
+    Silver: 1000
+    Plasma: 2000
+    Gold: 1000
+    Diamond: 500
+
+- type: latheRecipe
+  id: PowerCellAntiqueProto
+  result: PowerCellAntiqueProto
+  completetime: 20
+  materials:
+    Steel: 800
+    Uranium: 1000
+    Gold: 500
+    Diamond: 100
+
+- type: latheRecipe
+  id: RCDExperimental
+  result: RCDExperimental
+  completetime: 15
+  materials:
+    Steel: 2000
+    Plasma: 1000
+    Silver: 500
+    Uranium: 300
+
+- type: latheRecipe
+  id: JetpackVoid
+  result: JetpackVoid
+  completetime: 12
+  materials:
+    Steel: 2000
+    Plastic: 500
+    Plasma: 500
+
+- type: latheRecipe
+  id: HoloprojectorXenoField
+  result: HoloprojectorXenoField
+  completetime: 15
+  materials:
+    Steel: 1000
+    Plasma: 1000
+    Uranium: 800
+    Glass: 500
+
+- type: latheRecipe
+  id: ChameleonProjector
+  result: ChameleonProjector
+  completetime: 15
+  materials:
+    Steel: 800
+    Plastic: 800
+    Plasma: 500
+    Silver: 500
+
+- type: latheRecipe
+  id: WeaponAntiqueLaser
+  result: WeaponAntiqueLaser
+  completetime: 20
+  materials:
+    Steel: 2000
+    Glass: 1500
+    Gold: 1000
+    Uranium: 500
+
+- type: latheRecipe
+  id: WeaponPulsePistol
+  result: WeaponPulsePistol
+  completetime: 25
+  materials:
+    Steel: 2000
+    Plasma: 1500
+    Gold: 1000
+    Uranium: 1000
+
+- type: latheRecipe
+  id: WeaponPulseCarbine
+  result: WeaponPulseCarbine
+  completetime: 35
+  materials:
+    Steel: 3500
+    Plasma: 2500
+    Gold: 1500
+    Uranium: 1500
+    Diamond: 200
+
+- type: latheRecipe
+  id: WeaponPulseRifle
+  result: WeaponPulseRifle
+  completetime: 40
+  materials:
+    Steel: 4500
+    Plasma: 3000
+    Gold: 2000
+    Uranium: 2000
+    Diamond: 400
+
+- type: latheRecipe
+  id: WeaponRifleLecter
+  result: WeaponRifleLecter
+  completetime: 12
+  materials:
+    Steel: 2500
+    Plastic: 800
+
+- type: latheRecipe
+  id: WeaponRifleLecterXL8
+  result: WeaponRifleLecterXL8
+  completetime: 15
+  materials:
+    Steel: 3000
+    Plastic: 1000
+    Silver: 300
+
+- type: latheRecipe
+  id: WeaponRifleAk
+  result: WeaponRifleAk
+  completetime: 12
+  materials:
+    Steel: 2500
+    Plastic: 500
+
+- type: latheRecipe
+  id: WeaponRifleEstoc
+  result: WeaponRifleEstoc
+  completetime: 18
+  materials:
+    Steel: 3500
+    Plastic: 1200
+    Silver: 500
+
+- type: latheRecipe
+  id: WeaponSubMachineGunC20r
+  result: WeaponSubMachineGunC20r
+  completetime: 15
+  materials:
+    Steel: 2500
+    Plastic: 1000
+    Silver: 500
+
+- type: latheRecipe
+  id: WeaponSubMachineGunWt550
+  result: WeaponSubMachineGunWt550
+  completetime: 10
+  materials:
+    Steel: 2000
+    Plastic: 800
+
+- type: latheRecipe
+  id: WeaponSubMachineGunDrozd
+  result: WeaponSubMachineGunDrozd
+  completetime: 10
+  materials:
+    Steel: 1800
+    Plastic: 600
+
+- type: latheRecipe
+  id: WeaponLightMachineGunL6
+  result: WeaponLightMachineGunL6
+  completetime: 30
+  materials:
+    Steel: 6000
+    Plastic: 2000
+    Gold: 500
+    Uranium: 500
+
+- type: latheRecipe
+  id: StorageImplanter
+  result: StorageImplanter
+  completetime: 20
+  materials:
+    Steel: 500
+    Plastic: 500
+    Plasma: 1500
+    Silver: 1000
+    Diamond: 300
+
+- type: latheRecipe
+  id: EncryptionKeySyndie
+  result: EncryptionKeySyndie
+  completetime: 15
+  materials:
+    Steel: 300
+    Glass: 300
+    Gold: 800
+    Silver: 500
+
+- type: latheRecipe
+  id: ClothingOuterHardsuitReverseRS01
+  result: ClothingOuterHardsuitReverseRS01
+  completetime: 40
+  materials:
+    Steel: 4000
+    Plasma: 2000
+    Gold: 1000
+    Uranium: 500
+    Diamond: 200
+
+- type: latheRecipe
+  id: ClothingOuterHardsuitReverseRS03
+  result: ClothingOuterHardsuitReverseRS03
+  completetime: 40
+  materials:
+    Steel: 4000
+    Plasma: 2000
+    Gold: 1000
+    Uranium: 500
+    Diamond: 200
+
+- type: latheRecipe
+  id: ClothingOuterHardsuitReverseRS07
+  result: ClothingOuterHardsuitReverseRS07
+  completetime: 50
+  materials:
+    Steel: 6000
+    Plasma: 3000
+    Gold: 1500
+    Uranium: 1500
+    Diamond: 500
+
+- type: latheRecipe
+  id: ClothingOuterHardsuitReverseRUS04
+  result: ClothingOuterHardsuitReverseRUS04
+  completetime: 50
+  materials:
+    Steel: 6000
+    Plasma: 3000
+    Gold: 1500
+    Uranium: 1500
+    Diamond: 500
+
+- type: latheRecipe
+  id: ClothingOuterHardsuitReverseRC02
+  result: ClothingOuterHardsuitReverseRC02
+  completetime: 60
+  materials:
+    Steel: 10000
+    Plasma: 4000
+    Gold: 2000
+    Uranium: 2000
+    Diamond: 800
+
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: SilverPassivePointSourceCircuitboard
+  result: SilverPassivePointSourceCircuitboard
