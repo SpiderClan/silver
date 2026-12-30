@@ -1,0 +1,56 @@
+# Helmets of the rebuilt hardsuits. Stats and light come from the parent.
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitSyndie
+  id: ClothingHeadHelmetHardsuitReverseRS01
+  name: RS-01 hardsuit helmet
+  description: Reverse Syndicate - 01. A helmet rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rs01.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rs01.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitSyndieMedic
+  id: ClothingHeadHelmetHardsuitReverseRS03
+  name: RS-03 hardsuit helmet
+  description: Reverse Syndicate - 03. A helmet rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rs03.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rs03.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitSyndieCommander
+  id: ClothingHeadHelmetHardsuitReverseRS07
+  name: RS-07 hardsuit helmet
+  description: Reverse Syndicate - 07. A helmet rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rs07.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rs07.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitSyndieElite
+  id: ClothingHeadHelmetHardsuitReverseRUS04
+  name: RUS-04 hardsuit helmet
+  description: Reverse Utility Syndicate - 04. A helmet rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rus04.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rus04.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitCybersun
+  id: ClothingHeadHelmetHardsuitReverseRC02
+  name: RC-02 hardsuit helmet
+  description: Reverse Cybersun - 02. A helmet rebuilt by reverse engineering.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rc02.rsi
+  - type: Clothing
+    sprite: Silver/Clothing/Head/ReverseHardsuits/rc02.rsi
