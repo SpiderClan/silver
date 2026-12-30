@@ -1,0 +1,22 @@
+# Z.A.H.V.A.T.: a H.A.R.M.P.A.C.K. rebuilt to be worn in the neck (cloak) slot.
+- type: entity
+  parent: Clothing
+  id: ClothingNeckZakhvat
+  name: Z.A.H.V.A.T.
+  description: A rebuilt H.A.R.M.P.A.C.K. worn like a cloak. Two more hands, and your back stays free.
+  components:
+  - type: Sprite
+    sprite: Silver/Clothing/Neck/zakhvat.rsi
+    state: icon
+  - type: Item
+    size: Ginormous
+  - type: Clothing
+    sprite: Silver/Clothing/Neck/zakhvat.rsi
+    slots:
+    - neck
+  - type: ExtraHandsEquipment
+    hands:
+      zakhvat_hand_1:
+        location: Middle
+      zakhvat_hand_2:
+        location: Middle
